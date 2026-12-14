@@ -1,0 +1,18 @@
+{%- comment -%}
+  Renders an author list. Params: ids (array of author IDs), short (true = "J. Kam" initials).
+{%- endcomment -%}
+{%- for author_id in include.ids -%}
+  {%- assign author = site.data.authors[author_id] -%}
+  {%- if author == nil -%}{%- assign name = author_id -%}
+  {%- elsif include.short -%}{%- assign name = author.first_name | slice: 0 | append: ". " | append: author.last_name -%}
+  {%- else -%}{%- assign name = author.first_name | append: " " | append: author.last_name -%}
+  {%- endif -%}
+  {%- if author.is_me -%}
+    <span class="font-semibold text-text underline decoration-caltech decoration-2 underline-offset-2">{{ name }}</span>
+  {%- elsif author.website -%}
+    <a href="{{ author.website }}" class="text-text-body hover:text-caltech-dark">{{ name }}</a>
+  {%- else -%}
+    <span>{{ name }}</span>
+  {%- endif -%}
+  {%- unless forloop.last -%}, {% endunless -%}
+{%- endfor -%}

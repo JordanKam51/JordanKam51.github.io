@@ -3,47 +3,36 @@
 <head>
   {% include head.html %}
 </head>
-<body class="bg-surface text-text font-serif antialiased">
+<body class="bg-surface text-text font-sans antialiased">
   {% include header.html %}
   <main>
     {{ content }}
   </main>
   {% include footer.html %}
 
-  <!-- Mouseover video toggle script -->
   <script>
-    document.querySelectorAll('.publication-mousecell').forEach(function(el) {
-      var video = el.querySelector('video');
-      var img = el.querySelector('img');
-      if (video && img) {
-        el.addEventListener('mouseenter', function() {
-          video.classList.remove('hidden');
-          img.classList.add('hidden');
-          video.play().catch(function() {});
-        });
-        el.addEventListener('mouseleave', function() {
-          video.pause();
-          video.classList.add('hidden');
-          img.classList.remove('hidden');
-        });
+    // Play looping research videos only while they are on screen (saves bandwidth and CPU).
+    (function () {
+      var videos = document.querySelectorAll('video.autoplay-video');
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion) return; // posters only
+      if (!('IntersectionObserver' in window)) {
+        videos.forEach(function (v) { v.preload = 'auto'; v.play().catch(function () {}); });
+        return;
       }
-    });
-
-    document.querySelectorAll('section.relative video').forEach(function(video) {
-      function keepPlaying() {
-        if (document.visibilityState !== 'visible') return;
-        if (video.paused || video.ended) {
-          video.play().catch(function() {});
-        }
-      }
-      video.addEventListener('pause', keepPlaying);
-      video.addEventListener('ended', keepPlaying);
-      video.addEventListener('stalled', keepPlaying);
-      video.addEventListener('error', function() {
-        video.load();
-        video.play().catch(function() {});
-      });
-    });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          var v = e.target;
+          if (e.isIntersecting) {
+            if (v.preload !== 'auto') { v.preload = 'auto'; v.load(); }
+            v.play().catch(function () {});
+          } else {
+            v.pause();
+          }
+        });
+      }, { rootMargin: '200px 0px', threshold: 0.15 });
+      videos.forEach(function (v) { io.observe(v); });
+    })();
   </script>
 </body>
 </html>

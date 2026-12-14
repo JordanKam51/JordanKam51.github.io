@@ -1,39 +1,77 @@
-- id: atlas-sep-2026
-  title: "Atlas: A World Model for Spatial Intelligence"
-  organization: "World Labs"
-  date: "September 2026"
-  description: "An omni world model for spatial intelligence."
-  url: "https://www.worldlabs.ai/blog/atlas"
-  image: "atlas-before.png"
-  video: "atlas-after.mp4"
+# Research / project cards on the home page (autoplaying video loops).
+#   video: file name (no extension) in images/research/ — both .mp4 and .jpg poster must exist
+#   tag:   small label above the title (lab / venue)
+#   paper: a publication id from publications.yml (adds a "Paper:" line that jumps to it)
+#   links: extra buttons under the description
 
-- id: marble-nov-12
-  title: "Marble: A Multimodal World Model"
-  organization: "World Labs"
-  date: "November 2025"
-  description: "A frontier multimodal world model."
-  url: "https://www.worldlabs.ai/blog/marble-world-model"
-  image: "marble-before.png"
-  video: "marble-after.mp4"
+- id: astrobee-cbf
+  title: "Safety Filters for Free-Flyers on the ISS"
+  tag: "Safety-critical control · Astrobee"
+  description: >-
+    Robots operating alongside humans in the International Space Station require lightweight, optimization-based
+    safety filters. A high-order control barrier function (CBF-QP) safety filter inserted between NASA's controller
+    and force allocation in the unmodified Astrobee flight software keeps the robot clear of floating obstacles in
+    the ISS simulator while NASA's own mobility stack flies it to its goal.
+  video: astrobee-cbf
+  links:
+    - label: "Astrobee"
+      url: "https://www.nasa.gov/astrobee"
+    - label: "Astrobee software"
+      url: "https://github.com/nasa/astrobee"
 
-- id: rtfm-oct-16
-  title: "Real-Time Frame Model"
-  organization: "World Labs"
-  date: "October 2025"
-  description: "Explore generated worlds in real-time."
-  url: "https://www.worldlabs.ai/blog/rtfm"
-  image: "rtfm-before.png"
-  video: "rtfm-after.mp4"
+- id: atc-diffusion
+  title: "Multimodal Diffusion for Air Traffic Control"
+  tag: "BAIR · Automation in air traffic control"
+  description: >-
+    Treating an aircraft's trajectory as an image, multimodal diffusion and flow-matching models trained on
+    1.15 million ADS-B windows sample many plausible futures at once, anticipating turns, approaches, and holding
+    patterns and flagging conflicts where sampled futures overlap. Conditioning on controller voice through a joint
+    voice–trajectory embedding links what ATC says to what aircraft do next.
+  video: atc-diffusion
+  paper: flowatc
+  links:
+    - label: "FlowATC"
+      url: "https://arxiv.org/abs/2609.16528"
+    - label: "V2TATC"
+      url: "https://arxiv.org/abs/2608.28981"
 
-- id: google-3d-shopping-may2025
-  title: "Generating 3D Products"
-  organization: "Google Research"
-  date: "May 2025"
-  description: "Transforming photos into shoppable 3D products."
-  url: "https://research.google/blog/bringing-3d-shoppable-products-online-with-generative-ai/"
-  image: "google-3d-shopping.jpg"
-  video: "google-3d-products.mp4"
-  tags:
-    - "Generative AI"
-    - "3D Reconstruction"
-    - "Computer Vision"
+- id: hj-reachability
+  title: "Reachability-Based Collision Avoidance for Spacecraft"
+  tag: "ICCA 2026"
+  description: >-
+    Hamilton–Jacobi reachability turned into certified safety filters for free-flying spacecraft,
+    shown here with four robots swapping positions around an obstacle without collision.
+  video: hj-cbf-swap
+  paper: hj-reachability
+
+- id: lunar-rover
+  title: "High-Speed Lunar Rover Autonomy"
+  tag: "NASA HI-RATE · Lunar surface autonomy"
+  description: >-
+    Future lunar terrain vehicles, logistics rovers, and long-range science missions need to drive farther and faster
+    with less crew involvement. NASA's HI-RATE (High-speed Intelligent Robust Autonomous Terrain Exploration) pairs
+    lidar perception with high-performance space computing so rovers can localize, assess terrain, detect obstacles,
+    and plan routes between exploration sites. Shown: a rover navigating a synthetic lunar south-pole scene with a
+    receding-horizon planner.
+  video: lunar-rover
+  links:
+    - label: "HI-RATE"
+      url: "https://www.nasa.gov/technology/high-speed-intelligent-robust-autonomous-terrain-exploration/"
+
+- id: iss-3dgs
+  title: "3D Gaussian Splatting of the International Space Station"
+  tag: "NASA Ames IRG · IROS 2026 Workshop Oral Spotlight"
+  description: >-
+    The first 3D Gaussian Splatting reconstruction of the ISS, built in situ from Astrobee NavCam imagery.
+    Rendered views converge to match the real ground-truth photographs of the Japanese Experiment Module.
+  video: iss-3dgs
+  paper: iss-3dgs
+
+- id: tensegrity
+  title: "Tensegrity Structures for Parachute-Free Airdrop"
+  tag: "NASA Ames · IEEE Aerospace 2026"
+  description: >-
+    Passive six-bar ("Double Six") tensegrity structures absorb impact on their own, so payloads can be delivered
+    without a parachute. Shown: the simulated descent and impact of the six-bar structure from our paper.
+  video: tensegrity
+  paper: tensegrity-airdrop

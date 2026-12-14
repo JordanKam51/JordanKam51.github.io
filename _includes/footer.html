@@ -1,18 +1,24 @@
-<footer class="py-12">
-  <div class="max-w-4xl mx-auto px-6">
-    <div class="flex justify-center gap-6 text-text-muted">
-      <a href="mailto:{{ site.email }}" class="no-underline hover:text-text" aria-label="Email">
+<footer class="mt-8 bg-charcoal text-neutral-300">
+  <div class="h-1 bg-caltech"></div>
+  <div class="max-w-5xl mx-auto px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+    <div class="text-center sm:text-left">
+      <p class="font-display text-lg font-semibold text-white">{{ site.name }}</p>
+      <p class="text-sm text-neutral-400">{{ site.affiliation }}</p>
+    </div>
+    <div class="flex items-center gap-5">
+      <a href="mailto:{{ site.email }}" class="no-underline text-neutral-300 hover:text-caltech" aria-label="Email">
         {% include icons/envelope.html class="w-6 h-6" %}
       </a>
-      <a href="https://github.com/{{ site.github_username }}" class="no-underline hover:text-text" aria-label="GitHub">
-        {% include icons/github.html class="w-6 h-6" %}
-      </a>
-      <a href="https://scholar.google.com/citations?user={{ site.google_scholar }}" class="no-underline hover:text-text" aria-label="Google Scholar">
+      <a href="https://scholar.google.com/citations?user={{ site.google_scholar }}" class="no-underline text-neutral-300 hover:text-caltech" aria-label="Google Scholar">
         <i class="ai ai-google-scholar text-2xl"></i>
       </a>
+      <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/" class="no-underline text-neutral-300 hover:text-caltech" aria-label="LinkedIn">
+        {% include icons/linkedin.html class="w-5 h-5" %}
+      </a>
     </div>
-    <p class="text-center text-text-muted text-sm mt-6">
-      Feel free to <a href="https://github.com/keunhong/keunhong.github.io">use this template</a>.
-    </p>
   </div>
+  <p class="text-center text-xs text-neutral-500 pb-6">
+    &copy; {{ site.time | date: "%Y" }} {{ site.name }}. Design adapted from
+    <a href="https://github.com/keunhong/keunhong.github.io" class="text-neutral-400 hover:text-caltech">Keunhong Park's template</a>.
+  </p>
 </footer>

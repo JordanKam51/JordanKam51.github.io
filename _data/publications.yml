@@ -1,180 +1,209 @@
-- id: atlas
-  title: "Atlas: A World Model for Spatial Intelligence"
-  venue: "World Labs, 2026"
-  description: "A multimodal world model pretrained from scratch to generate, reconstruct, and simulate worlds from text, images, video, and 3D."
-  project_page: "https://www.worldlabs.ai/blog/atlas"
-  image: atlas-before.png
-  image_mouseover: atlas-after.mp4
-  role: "Project Lead"
-  authors:
-    - keunhong
-  with_collaborators:
-    name: "World Labs"
-    url: "https://worldlabs.ai"
+# Publications, newest first within each group. Sources: CV and Google Scholar (o4BMk98AAAAJ).
+#
+# Fields:
+#   type:      conference | journal | workshop      (controls which section it appears in)
+#   authors:   list of IDs from _data/authors.yml, in paper order
+#   venue:     shown under the authors
+#   status:    optional note such as "Accepted" or "In review"
+#   award:     optional highlighted badge (e.g. "Oral Spotlight")
+#   doi:       DOI without the https://doi.org/ prefix   -> "Paper" button
+#   arxiv:     arXiv ID                                  -> "arXiv" + "PDF" buttons
+#   scholar:   the citation_for_view ID after "o4BMk98AAAAJ:" on Google Scholar -> "Scholar" button
+#   video:     file in images/research/ (MP4 loop); poster uses the same name with .jpg
+#   image:     figure in images/papers/<name>.jpg, shown when there is no video
 
-- id: modality-forcing
-  title: "Modality Forcing for Scalable Spatial Generation"
-  venue: "arXiv, 2026"
-  description: "A simple post-training recipe turns a text-to-image diffusion model into a joint image-depth generator whose depth accuracy scales with image pretraining."
-  project_page: "https://modality-forcing.github.io"
-  arxiv: 2606.13676
-  github: Duisterhof/modality-forcing
-  image: modality-forcing-before.png
-  image_mouseover: modality-forcing-after.mp4
-  authors:
-    - bduisterhof
-    - deva
-    - jichnowski
-    - jcjohnson
-    - keunhong
+# ---------------------------------------------------------------- Journal & preprints
+- id: flowatc
+  video: flowatc-3d
+  type: journal
+  title: "FlowATC: Aircraft Trajectory Prediction via Flow Matching"
+  authors: [mpetit, etorun, lbrusset, jkam, abayen]
+  venue: "AIAA Journal of Guidance, Control, and Dynamics"
+  year: 2026
+  status: "In review"
+  arxiv: "2609.16528"
+  scholar: tOudhMTPpwUC
 
-- id: rtfm
-  title: "RTFM: Real-Time Frame Model"
-  venue: "World Labs, 2025"
-  description: "A real-time, auto-regressive diffusion model renders persistent 3D worlds on a single GPU."
-  project_page: "https://www.worldlabs.ai/blog/rtfm"
-  image: rtfm-before.png
-  image_mouseover: rtfm-after.mp4
-  role: "Project Lead"
-  authors:
-    - keunhong
-  with_collaborators:
-    name: "World Labs"
-    url: "https://worldlabs.ai"
+- id: v2tatc
+  image: v2tatc
+  type: journal
+  title: "V2TATC: Joint Voice–Trajectory Embedding and Dataset for Air Traffic Controller Situational Awareness"
+  authors: [lbrusset, mpetit, jkam, abayen]
+  venue: "AIAA Journal of Aerospace Information Systems"
+  year: 2026
+  status: "In review"
+  arxiv: "2608.28981"
+  scholar: vRqMK49ujn8C
 
-- id: illuminerf
-  title: "IllumiNeRF 3D Relighting without Inverse Rendering"
-  venue: NeurIPS, 2024
-  description: "3D relighting by distilling samples from a 2D image relighting diffusion model into a latent-variable NeRF."
-  project_page: https://illuminerf.github.io
-  arxiv: 2406.06527
-  image: illuminerf_before.jpg
-  image_mouseover: illuminerf_after.mp4
-  authors:
-    - xiaomingzhao
-    - pratuls
-    - dorverbin
-    - keunhong
-    - rmbrualla
-    - phenzler
-- id: reconfusion
-  title: "ReconFusion: 3D Reconstruction with Diffusion Priors"
-  venue: CVPR, 2024
-  description: "Using an multi-view image conditioned diffusion model to regularize a NeRF enabled few-view reconstruction."
-  project_page: https://reconfusion.github.io
-  arxiv: 2312.02981
-  image: reconfusion_before.png
-  image_mouseover: reconfusion_after.mp4
-  authors:
-    - rundiwu
-    - bmild
-    - phenzler
-    - keunhong
-    - ruiqigao
-    - danielwatson
-    - pratuls
-    - dorverbin
-    - barron
-    - pooleb
-    - holynski
-- id: hypernerf
-  title: "CamP: Camera Preconditioning for Neural Radiance Fields"
-  venue: SIGGRAPH Asia, 2023
-  description: "Preconditioning camera optimization during NeRF training significantly improves their ability to jointly recover the scene and camera parameters."
-  project_page: "https://camp-nerf.github.io"
-  github: jonbarron/camp_zipnerf
-  arxiv: 2308.10902
-  image: camp_before.jpg
-  image_mouseover: camp_after.mp4
-  authors:
-    - keunhong
-    - phenzler
-    - bmild
-    - barron
-    - rmbrualla
-  awards:
-    - "Journal Paper"
+- id: atc-llm-journal
+  image: atc-llm
+  type: journal
+  title: "Air Traffic Control Using Large Language Models: Prompt Engineering, Architecture, and Evaluation"
+  authors: [mghazanfari, mcasanova, jkam, azongo, pwei, tdarrell, abayen]
+  venue: "AIAA Journal of Air Traffic Management"
+  year: 2026
+  status: "In review"
+  arxiv: "2608.19299"
+  scholar: XiSMed-E-HIC
 
-- id: hypernerf
-  title: "HyperNeRF: A Higher-Dimensional Representation for Topologically Varying Neural Radiance Fields"
-  venue: SIGGRAPH Asia, 2021
-  description: "By applying ideas from level set methods, we can represent topologically changing scenes with NeRFs."
-  project_page: "https://hypernerf.github.io"
-  github: google/hypernerf
-  arxiv: 2106.13228
-  image: hypernerf_before.jpg
-  image_mouseover: hypernerf_after.mp4
-  authors:
-    - keunhong
-    - utsinh
-    - hedman
-    - barron
-    - sofien
-    - dgo
-    - rmbrualla
-    - smseitz
+# ---------------------------------------------------------------- Conference proceedings
+- id: tensegrity-airdrop
+  type: conference
+  title: "Experimental Evaluation of Tensegrity Structures for Parachute-Free Airdrop and Reentry"
+  authors: [tdarrell, rlipkis, jkam, adagogino]
+  venue: "IEEE Aerospace Conference"
+  year: 2026
+  status: "Accepted"
+  video: tensegrity
 
-- id: fignerf
-  title: "FiG-NeRF: Figure Ground Neural Radiance Fields for 3D Object Category Modelling "
-  venue: 3DV, 2021
-  description: "Given a lot of images of an object category, you can train a NeRF to render them from novel views and interpolate between different instances."
-  project_page: "https://fig-nerf.github.io"
-  arxiv: 2104.08418
-  image: fignerf_before.jpg
-  image_mouseover: fignerf_after.mp4
-  authors:
-    - chrisxie
-    - keunhong
-    - rmbrualla
-    - mtbr
+- id: hj-reachability
+  type: conference
+  title: "Hamilton–Jacobi Reachability for Spacecraft Collision Avoidance"
+  authors: [lhui, jkam, wsu, jzhou]
+  venue: "IEEE International Conference on Control and Automation (ICCA)"
+  year: 2026
+  scholar: VOx2b1Wkg3QC
+  video: hj-cbf-swap
 
-- id: nerfies
-  title: "Nerfies: Deformable Neural Radiance Fields"
-  venue: ICCV, 2021
-  description: "Learning deformation fields with a NeRF let's you reconstruct non-rigid scenes with high fidelity."
-  project_page: "https://nerfies.github.io"
-  github: google/nerfies
-  arxiv: 2011.12948
-  image: nerfies_before.jpg
-  image_mouseover: nerfies_after.mp4
-  authors:
-    - keunhong
-    - utsinh
-    - barron
-    - sofien
-    - dgo
-    - smseitz
-    - rmbrualla
-  awards:
-    - "Oral Presentation"
+- id: atc-llm
+  image: atc-llm
+  type: conference
+  title: "Air Traffic Control Using Large Language Models: Prompt Engineering, Architecture, and Evaluation"
+  authors: [mghazanfari, mcasanova, jkam, azongo, pwei, tdarrell, abayen]
+  venue: "AIAA AVIATION Forum"
+  year: 2026
+  status: "Accepted"
+  arxiv: "2608.19299"
+  scholar: XiSMed-E-HIC
 
-- id: latentfusion
-  title: "LatentFusion: End-to-End Differentiable Reconstruction and Rendering for Unseen Object Pose Estimation "
-  venue: CVPR, 2020
-  description: "By learning to predict geometry from images, you can do zero-shot pose estimation with a single network."
-  project_page: "https://latentfusion.github.io"
-  github: NVlabs/latentfusion
-  arxiv: 1912.00416
-  image: latentfusion_before.jpg
-  image_mouseover: latentfusion_after.mp4
-  authors:
-    - keunhong
-    - amousavian
-    - yux
-    - fox
+- id: non-towered-llm
+  image: non-towered-llm
+  type: conference
+  title: "Towards Automated Air Traffic Safety Assessment Around Non-Towered Airports Using Large Language Models"
+  authors: [tdarrell, mghazanfari, jkam, abayen, atabrizian, pwei]
+  venue: "AIAA AVIATION Forum"
+  year: 2026
+  doi: "10.2514/6.2026-4220"
+  scholar: uWQEDVKXjbEC
 
-- id: photoshape
-  title: "PhotoShape: Photorealistic Materials for Large-Scale Shape Collections"
-  venue: SIGGRAPH Asia, 2018
-  description: "By pairing large collections of images, 3D models, and materials, you can create thousands of photorealistic 3D models fully automatically."
-  project_page: "https://photoshape.github.io"
-  github: keunhong/photoshape
-  arxiv: 1809.09761
-  image: photoshape.jpg
-  authors:
-    - keunhong
-    - krematas
-    - ali
-    - smseitz
-  awards:
-    - "Journal Cover"
+- id: dynamic-skylanes
+  type: conference
+  title: "Dynamic Skylanes: Integrating Urban Air Mobility Into Door-to-Door Solutions Using Strategic Airspace Allocation"
+  authors: [jhpark, jkam, vbulusu, abayen, rsengupta]
+  venue: "AIAA AVIATION Forum"
+  year: 2026
+  doi: "10.2514/6.2026-4069"
+  scholar: OU6Ihb5iCvQC
+
+- id: fault-toolkit
+  image: fault-toolkit
+  type: conference
+  title: "A Novel Fault Investigation Toolkit for System Health Management and Crew Autonomy in Off-World Habitats"
+  authors: [ggorospe, jkam, cteubert, mcorbetta]
+  venue: "AIAA SciTech Forum"
+  year: 2026
+  doi: "10.2514/6.2026-0380"
+  scholar: bFI3QPDXJZMC
+
+- id: aircraft-traj-llm
+  image: aircraft-traj-llm
+  type: conference
+  title: "Representing Aircraft Trajectories in Large Language Models"
+  authors: [tdarrell, jkam]
+  venue: "AIAA Regional Student Conference"
+  year: 2026
+  scholar: u9iWguZQMMsC
+
+- id: berkeley-space-center
+  image: berkeley-space-center
+  type: conference
+  title: "The Berkeley Space Center: An Innovation Cluster for Shaping the Future of the NewSpace Economy"
+  authors: [tpagan, jkam, ddefreece, abayen]
+  venue: "International Astronautical Congress (IAC)"
+  year: 2025
+  doi: "10.52202/083102-0022"
+
+- id: operational-air-taxi
+  image: operational-air-taxi
+  type: conference
+  title: "Operational Air Taxi Flight Routes in a Metropolitan Region"
+  authors: [jkam, mcasanova, vbulusu, rsengupta, abayen]
+  venue: "AIAA AVIATION Forum and ASCEND"
+  year: 2025
+  doi: "10.2514/6.2025-3240"
+  scholar: rO6llkc54NcC
+
+- id: ucairlink
+  image: ucairlink
+  type: conference
+  title: "UCAirLink: A Vertical Takeoff and Landing-Based Air Transportation System for Optimizing Commuter Efficiency"
+  authors: [lromarubi, jkam, rluo, jyang, xzheng, ezou, thwang, mmueller]
+  venue: "Vertical Flight Society 81st Annual Forum & Technology Display"
+  year: 2025
+  doi: "10.4050/F-0081-2025-196"
+  scholar: f2IySw72cVMC
+
+- id: microgravity-sim2real
+  video: astrobee-dualsim
+  type: conference
+  title: "Towards a Microgravity Sim-to-Real Training Environment for Robotic Systems in Low-Earth Orbit"
+  authors: [jkam, tdarrell]
+  venue: "AIAA Regional Student Conference"
+  year: 2025
+  doi: "10.2514/6.2025-97394"
+  scholar: cFHS6HbyZ2cC
+
+- id: flight-sim-3d-airspace
+  image: flight-sim-3d-airspace
+  type: conference
+  title: "A Flight Simulator Software for Visualization of 3-Dimensional Airspaces and Air Traffic Management"
+  authors: [wsu, jkam, vbulusu]
+  venue: "AIAA Regional Student Conference"
+  year: 2025
+  doi: "10.2514/6.2025-97940"
+  scholar: 4OULZ7Gr8RgC
+
+# ---------------------------------------------------------------- Workshop papers
+- id: iss-3dgs
+  type: workshop
+  title: "In-Situ Reconstruction of the International Space Station Using 3D Gaussian Splatting and Astrobee"
+  authors: [hkim, bcoltin, rsoussan, jkam]
+  venue: "IEEE/RSJ IROS Space Robotics Workshop"
+  year: 2026
+  award: "Oral Spotlight"
+  scholar: Tiz5es2fbqcC
+  video: iss-3dgs
+
+- id: four-finger-payload
+  image: four-finger-payload
+  type: workshop
+  title: "A Deployable Four-Finger Payload for Teleoperated Free-Flying Manipulation with Astrobee"
+  authors: [wsu, jkam, ynakamura, ywang, jzhou, mtomizuka]
+  venue: "IEEE/RSJ IROS Space Robotics Workshop"
+  year: 2026
+  scholar: 08ZZubdj9fEC
+
+- id: hydraulic-gripper
+  image: hydraulic-gripper
+  type: workshop
+  title: "A Dexterous and Compliant Gripper with Soft Hydraulic Actuation for Microgravity Manipulation"
+  authors: [wsu, jkam, ywang, jzhou]
+  venue: "IEEE ICRA Space Robotics Workshop"
+  year: 2026
+  scholar: abG-DnoFyZgC
+
+- id: three-finger-gripper
+  type: workshop
+  title: "A Three-Finger Gripper Prototype for Autonomous Free-Flying Manipulation of On-Orbit Logistics"
+  authors: [jkam, amora, iwpark, jcortez, bcoltin, rgarcia, jbarlow]
+  venue: "RSS Space Robotics Workshop"
+  year: 2025
+  scholar: K3LRdlH-MEoC
+
+- id: rigid-soft-gripper
+  type: workshop
+  title: "An Underactuated Rigid-Soft Hybrid Gripper Prototype for Conforming Free-Flying Manipulation"
+  authors: [jkam, amora, bcoltin]
+  venue: "IEEE ICRA Workshop on Enhancing Dexterity in Space Environments: The Potential of Soft Robotic Systems"
+  year: 2025
+  scholar: 3s1wT3WcHBgC

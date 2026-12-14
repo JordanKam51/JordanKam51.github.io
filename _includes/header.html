@@ -1,22 +1,17 @@
-<header class="py-4 bg-surface">
-  <div class="max-w-4xl mx-auto px-6">
-    <nav class="flex items-center justify-center">
-      <ul class="flex items-center gap-6 text-sm font-sans">
-        <li>
-          <a href="{{ '/' | relative_url }}" class="text-text-muted no-underline hover:text-text {% if page.url == '/' %}text-text font-bold{% endif %}">
-            Home
-          </a>
-        </li>
-        <li>
-          <a href="{{ '/cv/' | relative_url }}" class="text-text-muted no-underline hover:text-text {% if page.url == '/cv/' %}text-text font-bold{% endif %}">
-            CV
-          </a>
-        </li>
-        <li>
-          <a href="{{ '/blog/' | relative_url }}" class="text-text-muted no-underline hover:text-text {% if page.url contains '/blog' or page.layout == 'post' %}text-text font-bold{% endif %}">
-            Blog
-          </a>
-        </li>
+<div class="h-1 bg-caltech"></div>
+<header class="sticky top-0 z-30 bg-surface/95 backdrop-blur border-b border-border-subtle">
+  <div class="max-w-5xl mx-auto px-6">
+    <nav class="flex items-center justify-between h-14">
+      <a href="{{ '/' | relative_url }}" class="no-underline flex items-center gap-2 text-text hover:text-caltech-dark">
+        <span class="inline-block w-2.5 h-2.5 rounded-sm bg-caltech"></span>
+        <span class="font-display text-xl font-semibold tracking-tight">{{ site.name }}</span>
+      </a>
+      {%- assign is_home = false -%}{%- if page.url == '/' or page.url == '/index.html' -%}{%- assign is_home = true -%}{%- endif -%}
+      {%- assign home = '/' | relative_url -%}
+      <ul class="flex items-center gap-4 sm:gap-6 text-sm font-sans font-semibold">
+        <li class="hidden sm:block"><a href="{% unless is_home %}{{ home }}{% endunless %}#research" class="no-underline text-text-muted hover:text-caltech-dark">Research</a></li>
+        <li><a href="{% unless is_home %}{{ home }}{% endunless %}#publications" class="no-underline text-text-muted hover:text-caltech-dark">Publications</a></li>
+        <li><a href="{% unless is_home %}{{ home }}{% endunless %}#experience" class="no-underline text-text-muted hover:text-caltech-dark">Experience</a></li>
       </ul>
     </nav>
   </div>

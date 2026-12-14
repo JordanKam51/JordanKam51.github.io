@@ -1,75 +1,61 @@
-# Welcome to Jekyll!
-#
-# This config file is meant for settings that affect your whole blog, values
-# which you are expected to set up once and rarely edit after that. If you find
-# yourself editing this file very often, consider using Jekyll's data files
-# feature for the data you need to update frequently.
-#
-# For technical reasons, this file is *NOT* reloaded automatically when you use
-# 'bundle exec jekyll serve'. If you change this file, please restart the server process.
-#
-# If you need help with YAML syntax, here are some quick references for you:
-# https://learn-the-web.algonquindesign.ca/topics/markdown-yaml-cheat-sheet/#yaml
-# https://learnxinyminutes.com/docs/yaml/
-#
-# Site settings
-# These are used to personalize your new site. If you look in the HTML files,
-# you will see them accessed via {{ site.title }}, {{ site.email }}, and so on.
-# You can create any custom variable you would like, and they will be accessible
-# in the templates via {{ site.myvariable }}.
+# Site settings. These are available in templates as {{ site.<key> }}.
+# This file is NOT reloaded by `jekyll serve`; restart the server after editing it.
 
-title: Keunhong Park
-name: Keunhong Park
-position: Research Scientist
-email: gsmv8rlm8@mozmail.com
-description: |
-  I am a founding member at [World Labs](https://www.worldlabs.ai/blog) where I lead the pre-training team. I recently led the development of [Atlas](https://www.worldlabs.ai/blog/atlas), a multi-modal world model. 
-  My research focuses on world models—from large-scale pretraining to real-time generation---combining diffusion models with 3D scene representations. 
+title: Jordan K. Kam
+name: Jordan K. Kam
+position: Ph.D. Student, Space Engineering · California Institute of Technology
+affiliation: Caltech Aerospace · NASA Jet Propulsion Laboratory
+email: jkam@caltech.edu
+jpl_email: jordan.kam@jpl.nasa.gov
+description: >-
+  Jordan Kam is a PhD student in Space Engineering at Caltech and a graduate research
+  fellow at NASA's Jet Propulsion Laboratory, working at the intersection of control theory,
+  machine learning, and robotics for safe and intelligent autonomy.
 
-  Previously I was a research scientist at [Google](https://ai.google/research/) where 
-  I built technology to [generate 3D assets](https://research.google/blog/bringing-3d-shoppable-products-online-with-generative-ai/) 
-  for products on Google Search. I received my Ph.D from the [University of Washington](https://grail.cs.washington.edu/) 
-  in 2021, advised by [Ali Farhadi](https://homes.cs.washington.edu/~ali/) and [Steve Seitz](https://homes.cs.washington.edu/~seitz/).
-baseurl: "" # the subpath of your site, e.g. /blog
-url: "https://keunhong.com" # the base hostname & protocol for your site, e.g. http://example.com
-twitter_username: KeunhongP
-github_username: keunhong
-google_scholar: HVZb-5oAAAAJ
-google_analytics: G-MFWSBLRKG0
+# Short bio shown on the home page (Markdown).
+bio: |
+  I am a PhD student in Space Engineering in the
+  [Lynn Booth & Kent Kresa Department of Aerospace Engineering](https://aerospace.caltech.edu/) at the
+  [California Institute of Technology (Caltech)](https://www.caltech.edu/), advised by
+  [Prof. Aaron D. Ames](https://aerospace.caltech.edu/people/aaron-ames) in the [AMBER Lab](https://www.bipedalrobotics.com/).
+  I am funded by NASA through NASA's Graduate Fellowships Program and my research focuses on the intersection of
+  **control theory, machine learning, and robotics** for safe and intelligent autonomy with applications to aerospace
+  systems. I have worked on robots including NASA's [Astrobee](https://www.nasa.gov/astrobee) free-flyers,
+  [K-REX2](https://www.nasa.gov/ames/arads) rover,
+  Pumbaa,
+  NASA's robotic tensegrity landers, and the [PROMISE](https://www.nasa.gov/mission/promise/) rover.
+
+  I am also a graduate research fellow at [NASA's Jet Propulsion Laboratory](https://www.jpl.nasa.gov/) and research
+  affiliate of Caltech's [Center for Autonomous Systems and Technologies (CAST)](https://cast.caltech.edu/).
+  I received my bachelor's in [Aerospace Engineering](https://aero.berkeley.edu/) in the inaugural cohort at the
+  [University of California, Berkeley](https://www.berkeley.edu/), where I was also the first NASA-Berkeley scholar
+  at [NASA Ames Research Center](https://www.nasa.gov/ames/) with the
+  [Intelligent Robotics Group (IRG)](https://www.nasa.gov/intelligent-systems-division/autonomous-systems-and-robotics/intelligent-robotics-group/),
+  working on manipulation for space robotics.
+  At Berkeley, I was a part of the [Berkeley AI Research (BAIR) Lab](https://bair.berkeley.edu/) advised by
+  [Professor Alexandre Bayen](https://bayen.berkeley.edu/) and [Professor Trevor Darrell](https://people.eecs.berkeley.edu/~trevor/),
+  working on AI for air traffic management, and was affiliated with the
+  [Berkeley Air & Space Center (BA&SC)](https://airspacecenter.berkeley.edu/).
+
+  **Best point of contact:** [jkam@caltech.edu](mailto:jkam@caltech.edu) or [jordan.kam@jpl.nasa.gov](mailto:jordan.kam@jpl.nasa.gov)
+
+research_interests:
+  - Safety-critical control
+  - Space robotics
+  - Automation in air traffic control
+
+baseurl: "/jordan-website" # the subpath of your site, e.g. /blog
+url: "https://jordankam51.github.io" # the base hostname & protocol for your site
+linkedin_username: kamjordan
+google_scholar: o4BMk98AAAAJ
 
 # Build settings
 plugins:
-  - jekyll-feed
   - jekyll-tailwindcss
 
-# Blog settings
-permalink: /blog/:year/:month/:day/:title/
-excerpt_separator: <!--more-->
-
-defaults:
-  - scope:
-      path: "_posts"
-      type: "posts"
-    values:
-      layout: "post"
-      math: false
-
-# Exclude from processing.
-# The following items will not be processed, by default.
-# Any item listed under the `exclude:` key here will be automatically added to
-# the internal "default list".
-#
-# Excluded items can be processed by explicitly listing the directories or
-# their entries' file path in the `include:` list.
-#
-# exclude:
-#   - .sass-cache/
-#   - .jekyll-cache/
-#   - gemfiles/
-#   - Gemfile
-#   - Gemfile.lock
-#   - node_modules/
-#   - vendor/bundle/
-#   - vendor/cache/
-#   - vendor/gems/
-#   - vendor/ruby/
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - .bundle/
