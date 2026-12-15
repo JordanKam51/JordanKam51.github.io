@@ -1,6 +1,6 @@
 # Jordan K. Kam
 
-Personal website: [jordankam51.github.io/jordan-website](https://jordankam51.github.io/jordan-website/)
+Personal website: [jordankam51.github.io](https://jordankam51.github.io/)
 
 Built with Jekyll and Tailwind CSS.
 

@@ -44,7 +44,7 @@ research_interests:
   - Space robotics
   - Automation in air traffic control
 
-baseurl: "/jordan-website" # the subpath of your site, e.g. /blog
+baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://jordankam51.github.io" # the base hostname & protocol for your site
 linkedin_username: kamjordan
 google_scholar: o4BMk98AAAAJ
