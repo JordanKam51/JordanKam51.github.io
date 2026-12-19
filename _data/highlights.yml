@@ -19,6 +19,23 @@
     - label: "Astrobee software"
       url: "https://github.com/nasa/astrobee"
 
+- id: mjastrobee
+  title: "mjastrobee: Astrobee in MuJoCo"
+  tag: "Open-source simulator · Astrobee"
+  description: >-
+    A MuJoCo simulator of NASA's Astrobee free-flyers inside the whole US segment of the ISS, for
+    training and testing planning, control and learning in microgravity. It ports NASA's propulsion
+    and controller and checks them against NASA's own code; robots fly collision-free between any
+    two modules, carry cargo together, and run 40x faster than real time.
+  video: mjastrobee
+  paper: microgravity-sim2real
+  links:
+    - label: "Project page"
+      url: "/mjastrobee/"
+    - label: "Code"
+      url: "https://github.com/JordanKam51/mjastrobee"
+      icon: github
+
 - id: atc-diffusion
   title: "Multimodal Diffusion for Air Traffic Control"
   tag: "BAIR · Automation in air traffic control"

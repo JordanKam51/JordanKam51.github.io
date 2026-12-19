@@ -22,7 +22,8 @@
     {% if h.links %}
     <div class="flex flex-wrap gap-2 mt-3">
       {% for l in h.links %}
-      <a href="{{ l.url }}" class="link-btn no-underline">{% include icons/globe.html class="w-3.5 h-3.5" %}{{ l.label }}</a>
+      <a href="{% if l.url contains '://' %}{{ l.url }}{% else %}{{ l.url | relative_url }}{% endif %}" class="link-btn no-underline">
+        {%- if l.icon == "github" -%}{% include icons/github.html class="w-3.5 h-3.5" %}{%- else -%}{% include icons/globe.html class="w-3.5 h-3.5" %}{%- endif -%}{{ l.label }}</a>
       {% endfor %}
     </div>
     {% endif %}

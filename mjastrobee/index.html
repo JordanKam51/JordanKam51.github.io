@@ -1,0 +1,169 @@
+---
+layout: default
+title: mjastrobee
+description: >-
+  mjastrobee: a MuJoCo simulator of NASA's Astrobee free-flying robots inside the US segment of the
+  International Space Station, for planning, control and learning in microgravity.
+image: /images/mjastrobee/banner.jpg
+---
+{%- assign repo = "https://github.com/JordanKam51/mjastrobee" -%}
+{%- assign paper = site.data.publications | where: "id", "microgravity-sim2real" | first -%}
+
+<!-- Hero -->
+<section class="bg-charcoal">
+  <div class="max-w-5xl mx-auto px-6 pt-10 pb-12">
+    <img src="{{ '/images/mjastrobee/banner.jpg' | relative_url }}"
+         alt="mjastrobee: an Astrobee under the ISS Cupola, Earth through the windows"
+         class="w-full rounded-lg shadow-lg ring-1 ring-white/10">
+    <div class="mt-8 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+      <div class="max-w-2xl">
+        <p class="text-[0.7rem] font-semibold uppercase tracking-wider text-caltech">Open-source simulator</p>
+        <h1 class="font-display text-4xl md:text-5xl font-semibold text-white leading-tight mt-1">mjastrobee</h1>
+        <p class="text-lg text-white/80 mt-3">
+          NASA's Astrobee free-flying robots inside the US segment of the International Space Station,
+          simulated in <a href="https://mujoco.org" class="text-white">MuJoCo</a>, for research on
+          motion planning, control, multi-robot manipulation and reinforcement learning in microgravity.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 md:justify-end flex-shrink-0">
+        <a href="{{ repo }}" class="link-btn no-underline">{% include icons/github.html class="w-4 h-4" %}Code</a>
+        <a href="#demo" class="link-btn no-underline">{% include icons/file.html class="w-4 h-4" %}Demo video</a>
+        {% if paper %}
+        <a href="https://doi.org/{{ paper.doi }}" class="link-btn no-underline">{% include icons/document.html class="w-4 h-4" %}Paper</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Demo video -->
+<section id="demo" class="max-w-5xl mx-auto px-6 pt-14">
+  <h2 class="section-title">Demo</h2>
+  <div class="relative overflow-hidden rounded-lg aspect-video bg-charcoal ring-1 ring-border shadow-sm">
+    <video class="autoplay-video w-full h-full object-cover" muted loop playsinline controls preload="none"
+           poster="{{ '/images/mjastrobee/demo.jpg' | relative_url }}" aria-label="mjastrobee demo">
+      <source src="{{ '/images/mjastrobee/demo.mp4' | relative_url }}" type="video/mp4">
+    </video>
+  </div>
+  <p class="text-sm text-text-muted mt-3">
+    Everything in the video is rendered by mjastrobee itself, in MuJoCo, with the robots flown by their
+    controllers: a planned flight from the US Lab through Node 1 into Node 3, a six-degree-of-freedom
+    maneuver, two robots carrying a cargo bag through Kibo, the Cupola, and the interactive viewer.
+  </p>
+</section>
+
+<!-- Features -->
+<section id="features" class="max-w-5xl mx-auto px-6 pt-14">
+  <h2 class="section-title">What it simulates</h2>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    {% capture f1 %}Kibo, Node 2, Columbus, the US Lab, Node 1, Node 3 and the Cupola, with NASA's meshes
+      and textures, 433 convex collision hulls, and Earth from 420 km through the Cupola windows.{% endcapture %}
+    {% capture f2 %}Zero gravity, NASA's mass properties and cabin drag. Robots roll upside down, translate
+      along any body axis while inverted and turn about any axis, tracking within 6 mm and 0.11°. An optional
+      orbital frame adds the station's rotation and Earth's tidal pull.{% endcapture %}
+    {% capture f3 %}Line-by-line ports of NASA's force allocation and blower model, matching NASA's compiled
+      C++ to 3e-6 N: impeller spin-up, servo backlash, nozzle lookup tables, gyroscopic torques.{% endcapture %}
+    {% capture f4 %}A planner over pyastrobee's safe set, shrunk by the robot's radius and calibrated against
+      the collision hulls: robots fly between any two modules without touching anything.{% endcapture %}
+    {% capture f5 %}NASA's pose controller and flight modes, minimum-jerk trajectories, a perching arm, and
+      cargo bags (rigid or deformable) that one robot or a pair can grasp and carry in flight.{% endcapture %}
+    {% capture f6 %}A Gymnasium environment, a multi-robot environment and domain randomization, at 40×
+      real time for one robot in the full ISS. Rollouts are bit-exact and states can be saved.{% endcapture %}
+    {% assign titles = "The whole US segment|Full 6-DOF microgravity flight|NASA propulsion, verified|Collision-free planning|Control, arm and cargo|Built for learning" | split: "|" %}
+    {% assign bodies = "" | split: "" | push: f1 | push: f2 | push: f3 | push: f4 | push: f5 | push: f6 %}
+    {% for t in titles %}
+    <div class="bg-surface-alt rounded-lg p-5 ring-1 ring-border-subtle border-t-[3px] border-caltech">
+      <h3 class="font-display text-xl font-semibold leading-tight text-text">{{ t }}</h3>
+      <p class="text-sm text-text-body mt-2">{{ bodies[forloop.index0] }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery" class="max-w-5xl mx-auto px-6 pt-14">
+  <h2 class="section-title">Gallery</h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    {% assign shots = "tour|Planned flight through the hatch from the US Lab into Node 1#six_dof|Upside down in the US Lab; each arrow shows one nozzle's thrust and direction#carry|Two Astrobees carry a 10 kg cargo bag through Kibo#cupola|Honey under the Cupola#viewer|The interactive viewer: telemetry, live plots, an ISS map and keyboard 6-DOF teleop" | split: "#" %}
+    {% for s in shots %}
+    {% assign parts = s | split: "|" %}
+    <figure class="{% if forloop.last %}md:col-span-2{% endif %}">
+      <a href="{{ '/images/mjastrobee/' | append: parts[0] | append: '.jpg' | relative_url }}" class="no-underline block">
+        <img src="{{ '/images/mjastrobee/' | append: parts[0] | append: '.jpg' | relative_url }}" alt="{{ parts[1] }}"
+             loading="lazy" class="w-full rounded-lg ring-1 ring-border shadow-sm">
+      </a>
+      <figcaption class="text-sm text-text-muted mt-2">{{ parts[1] }}</figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Validation -->
+<section id="validation" class="max-w-5xl mx-auto px-6 pt-14">
+  <h2 class="section-title">Checked, not assumed</h2>
+  <p class="text-text-body -mt-2 mb-5 max-w-3xl">
+    Every physical constant comes with its source, and every claim has a test. A few of the results:
+  </p>
+  <div class="overflow-x-auto rounded-lg ring-1 ring-border">
+    <table class="w-full text-sm">
+      <thead class="bg-surface-muted text-left text-text">
+        <tr><th class="px-4 py-2.5 font-semibold">Check</th><th class="px-4 py-2.5 font-semibold">Result</th></tr>
+      </thead>
+      <tbody class="divide-y divide-border-subtle text-text-body">
+        <tr><td class="px-4 py-2.5">Blower model port vs. NASA's compiled C++ (20 s of random commands)</td><td class="px-4 py-2.5 whitespace-nowrap">max error 3e-6 N</td></tr>
+        <tr><td class="px-4 py-2.5">Kibo to the Cupola, five hatches, NASA propulsion and controller</td><td class="px-4 py-2.5 whitespace-nowrap">0 contacts, max error 6.4 mm</td></tr>
+        <tr><td class="px-4 py-2.5">Roll 180°, translate inverted along each axis, pitch 90°, yaw −135°</td><td class="px-4 py-2.5 whitespace-nowrap">max error 5.8 mm / 0.11°</td></tr>
+        <tr><td class="px-4 py-2.5">Two robots carrying a 10 kg bag: momentum change vs. thrust and drag impulse</td><td class="px-4 py-2.5 whitespace-nowrap">residual 4.7e-7 kg·m/s</td></tr>
+        <tr><td class="px-4 py-2.5">Momentum with the arm swinging into its joint limits (internal forces only)</td><td class="px-4 py-2.5 whitespace-nowrap">drift 4.6e-5, halves with the timestep</td></tr>
+        <tr><td class="px-4 py-2.5">Coasting robot in the orbital frame vs. two-body orbit truth (10 min)</td><td class="px-4 py-2.5 whitespace-nowrap">0.16 mm / 0.014°</td></tr>
+        <tr><td class="px-4 py-2.5">Speed, one robot in the full ISS, NASA propulsion, no rendering</td><td class="px-4 py-2.5 whitespace-nowrap">40× real time</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm text-text-muted mt-3">
+    The full list is in the repository's <a href="{{ repo }}/blob/main/docs/physics_validation.md">physics validation</a>
+    and <a href="{{ repo }}/blob/main/docs/design_notes.md">design notes</a>.
+  </p>
+</section>
+
+<!-- Quick start -->
+<section id="start" class="max-w-5xl mx-auto px-6 pt-14">
+  <h2 class="section-title">Get started</h2>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+    <pre class="bg-charcoal text-white/90 text-sm rounded-lg p-5 overflow-x-auto leading-relaxed"><code>git clone {{ repo }}.git
+cd mjastrobee
+pip install -e ".[gym]"
+
+mjastrobee-viewer      # the whole ISS
+python examples/07_iss_tour.py</code></pre>
+    <pre class="bg-charcoal text-white/90 text-sm rounded-lg p-5 overflow-x-auto leading-relaxed"><code>from mjastrobee import RobotConfig, SceneConfig, Sim
+from mjastrobee.config import iss
+from mjastrobee.control import PoseController
+from mjastrobee.planning import plan_iss_path
+
+# Kibo to the Cupola, through five hatches
+start = RobotConfig("bumble", pos=(10.9, -8, 4.85))
+sim = Sim(SceneConfig("iss", robots=[start]))
+bee = sim.robots["bumble"]
+lo, hi = iss.ROBOT_SAFE_SET["cupola"]
+path = plan_iss_path(bee.pos, bee.quat, (lo + hi) / 2)
+sim.add_controller(PoseController("bumble", path))
+sim.step(int(path.t_end / sim.control_dt))</code></pre>
+  </div>
+</section>
+
+<!-- Paper and credits -->
+<section id="paper" class="max-w-5xl mx-auto px-6 pt-14 pb-12">
+  <h2 class="section-title">Related paper</h2>
+  {% if paper %}
+  <div class="max-w-3xl">
+    {% include publication.html pub=paper %}
+  </div>
+  {% endif %}
+  <p class="text-sm text-text-muted mt-6 max-w-3xl">
+    mjastrobee is a MuJoCo port of <a href="https://github.com/danielpmorton/pyastrobee">pyastrobee</a> by
+    Daniel Morton, built on the models, constants, meshes and textures of NASA's
+    <a href="https://github.com/nasa/astrobee">Astrobee Robot Software</a> and
+    <a href="https://github.com/nasa/astrobee_media">astrobee_media</a>. Released under the MIT license.
+  </p>
+</section>

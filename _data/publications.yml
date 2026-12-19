@@ -152,6 +152,15 @@
   year: 2025
   doi: "10.2514/6.2025-97394"
   scholar: cFHS6HbyZ2cC
+  gif: mjastrobee_demo
+  gif_link: "/mjastrobee/"
+  gif_caption: "mjastrobee: Astrobee flying through the ISS in MuJoCo"
+  links:
+    - label: "mjastrobee simulator"
+      url: "/mjastrobee/"
+    - label: "Code"
+      url: "https://github.com/JordanKam51/mjastrobee"
+      icon: github
 
 - id: flight-sim-3d-airspace
   image: flight-sim-3d-airspace
