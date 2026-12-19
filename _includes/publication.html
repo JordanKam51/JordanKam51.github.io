@@ -6,10 +6,13 @@
 {%- else -%}{%- assign main_url = nil -%}{%- endif -%}
 
 <div id="pub-{{ pub.id }}" class="flex flex-col sm:flex-row gap-5 py-5 border-b border-border-subtle last:border-b-0">
-  {% if pub.video or pub.image %}
+  {% if pub.gif or pub.video or pub.image %}
   <div class="w-full sm:w-56 flex-shrink-0">
     <div class="relative overflow-hidden rounded-md aspect-video bg-white ring-1 ring-border">
-      {% if pub.video %}
+      {% if pub.gif %}
+      <img src="{{ '/images/research/' | append: pub.gif | append: '.gif' | relative_url }}" alt="Animation for {{ pub.title }}"
+           loading="lazy" class="w-full h-full object-cover">
+      {% elsif pub.video %}
       <video class="autoplay-video w-full h-full object-cover" muted loop playsinline preload="none"
              poster="{{ '/images/research/' | append: pub.video | append: '.jpg' | relative_url }}">
         <source src="{{ '/images/research/' | append: pub.video | append: '.mp4' | relative_url }}" type="video/mp4">
@@ -57,15 +60,5 @@
         {%- if l.icon == "github" -%}{% include icons/github.html class="w-3.5 h-3.5" %}{%- else -%}{% include icons/globe.html class="w-3.5 h-3.5" %}{%- endif -%}{{ l.label }}</a>
       {% endfor %}
     </div>
-
-    {% if pub.gif %}
-    <figure class="mt-3 max-w-md">
-      <a href="{% if pub.gif_link %}{{ pub.gif_link | relative_url }}{% else %}{{ '/images/research/' | append: pub.gif | append: '.gif' | relative_url }}{% endif %}" class="no-underline block">
-        <img src="{{ '/images/research/' | append: pub.gif | append: '.gif' | relative_url }}" alt="{{ pub.gif_caption | default: pub.title }}"
-             loading="lazy" class="w-full rounded-md ring-1 ring-border">
-      </a>
-      {% if pub.gif_caption %}<figcaption class="text-xs text-text-muted mt-1">{{ pub.gif_caption }}</figcaption>{% endif %}
-    </figure>
-    {% endif %}
   </div>
 </div>

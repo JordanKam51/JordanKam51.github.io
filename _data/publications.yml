@@ -11,6 +11,7 @@
 #   scholar:   the citation_for_view ID after "o4BMk98AAAAJ:" on Google Scholar -> "Scholar" button
 #   video:     file in images/research/ (MP4 loop); poster uses the same name with .jpg
 #   image:     figure in images/papers/<name>.jpg, shown when there is no video
+#   gif:       animated GIF in images/research/<name>.gif; used as the thumbnail instead of video or image
 
 # ---------------------------------------------------------------- Journal & preprints
 - id: flowatc
@@ -144,7 +145,7 @@
   scholar: f2IySw72cVMC
 
 - id: microgravity-sim2real
-  video: astrobee-dualsim
+  gif: mjastrobee_demo
   type: conference
   title: "Towards a Microgravity Sim-to-Real Training Environment for Robotic Systems in Low-Earth Orbit"
   authors: [jkam, tdarrell]
@@ -152,9 +153,6 @@
   year: 2025
   doi: "10.2514/6.2025-97394"
   scholar: cFHS6HbyZ2cC
-  gif: mjastrobee_demo
-  gif_link: "/mjastrobee/"
-  gif_caption: "mjastrobee: Astrobee flying through the ISS in MuJoCo"
   links:
     - label: "mjastrobee simulator"
       url: "/mjastrobee/"
