@@ -5,7 +5,26 @@
   <h1>{{ page.title | escape }}</h1>
   <p class="project-summary">{{ page.description | strip | escape }}</p>
   {% if page.software == 'mjastrobee' %}
-  <p><a href="{{ '/' | relative_url }}">{{ site.data.profile.name }}</a></p>
+  <p class="project-authors">
+    <a href="{{ '/' | relative_url }}">{{ site.data.profile.name }}</a><sup>1</sup>,
+    <a href="{{ site.data.authors.dmorton.website }}">Daniel Morton</a><sup>2</sup>,
+    <a href="{{ site.data.authors.bcoltin.website }}">Brian Coltin</a><sup>3</sup>,
+    <a href="https://www2.eecs.berkeley.edu/Faculty/Homepages/darrell.html">Trevor Darrell</a><sup>4</sup>
+  </p>
+  <p class="text-sm text-text-muted mt-1">
+    <sup>1</sup>Caltech · <sup>2</sup>Stanford University · <sup>3</sup>NASA Ames Research Center · <sup>4</sup>UC Berkeley
+  </p>
+  {% elsif page.software == 'flight-simulator' %}
+  <p class="project-authors">
+    William Su<sup>1</sup>,
+    <a class="font-semibold" href="{{ '/' | relative_url }}">Jordan Kam</a><sup>2</sup>,
+    Vishwanath Bulusu<sup>3</sup>,
+    <a href="{{ site.data.authors.rsengupta.website }}">Raja Sengupta</a><sup>1</sup>,
+    <a href="{{ site.data.authors.abayen.website }}">Alexandre Bayen</a><sup>1</sup>
+  </p>
+  <p class="text-sm text-text-muted mt-1">
+    <sup>1</sup>UC Berkeley · <sup>2</sup>Caltech · <sup>3</sup>NASA Ames Research Center
+  </p>
   {% else %}
   <p class="project-authors">{% include authors.html ids=publication.authors %}</p>
   <p class="text-sm text-text-muted mt-1">{{ publication.venue }}, {{ publication.year }}</p>
@@ -17,7 +36,10 @@
     </a>
     <a class="no-underline" href="https://doi.org/{{ publication.doi }}">{% include icons/document.html class="w-4 h-4" %}{% if page.software == 'mjastrobee' %}Related paper{% else %}Paper{% endif %}</a>
     {% if page.software == 'mjastrobee' %}
-    <a class="no-underline" href="#start"><span aria-hidden="true" class="font-mono">&gt;_</span> Get started</a>
+    <span class="project-code">{% include icons/github.html class="w-4 h-4" %}Code (Coming Soon)</span>
+    {% elsif page.repository %}
+    <a class="no-underline" href="{{ page.repository }}">{% include icons/github.html class="w-4 h-4" %}Code</a>
+    <a class="no-underline" href="#start">Get started</a>
     {% endif %}
     <a class="no-underline" href="#citation"><span aria-hidden="true" class="font-mono">{ }</span> BibTeX</a>
   </div>

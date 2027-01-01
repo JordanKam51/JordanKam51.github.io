@@ -8,178 +8,323 @@ jkam:
 
 # --- Advisors / faculty / mentors ---
 aames:
+  hide_from_directory: true
+  affiliation: Caltech
   first_name: Aaron D.
   last_name: Ames
   website: https://aerospace.caltech.edu/people/aaron-ames
 abayen:
+  affiliation: UC Berkeley
   first_name: Alexandre
   last_name: Bayen
   website: https://bayen.berkeley.edu/
 rsengupta:
+  affiliation: UC Berkeley
   first_name: Raja
   last_name: Sengupta
   website: https://www.ce.berkeley.edu/people/faculty/sengupta
 nmehr:
+  affiliation: UC Berkeley
   first_name: Negar
   last_name: Mehr
   website: https://negarmehr.com/
 ksreenath:
+  affiliation: UC Berkeley
   first_name: Koushil
   last_name: Sreenath
   website: https://hybrid-robotics.berkeley.edu/
 mmueller:
+  affiliation: UC Berkeley
   first_name: Mark
   last_name: Mueller
   website: https://hiperlab.berkeley.edu/
 mtomizuka:
+  affiliation: UC Berkeley
   first_name: Masayoshi
   last_name: Tomizuka
   website: https://msc.berkeley.edu/
 aagogino:
+  affiliation: UC Berkeley
   first_name: Alice
   last_name: Agogino
   website: https://best.berkeley.edu/
 adagogino:
+  affiliation: NASA Ames Research Center
+  directory_url: https://www.nasa.gov/people/adrian-agogino/
   first_name: Adrian
   last_name: Agogino
 pwei:
+  affiliation: George Washington University
   first_name: Peng
   last_name: Wei
   website: https://web.seas.gwu.edu/pwei/
 
 # --- NASA collaborators ---
 kcarpenter:
+  affiliation: NASA Jet Propulsion Laboratory
   first_name: Kalind
   last_name: Carpenter
   website: https://robotics.jpl.nasa.gov/who-we-are/people/kalind_carpenter/
 bcoltin:
+  affiliation: NASA Ames Research Center
   first_name: Brian
   last_name: Coltin
   website: https://brian.coltin.org/
 rsoussan:
+  affiliation: NASA Ames Research Center
+  directory_url: https://www.nasa.gov/intelligent-systems-division/autonomous-systems-and-robotics/intelligent-robotics-group/members/
   first_name: Ryan
   last_name: Soussan
 tsmith:
+  affiliation: NASA Ames Research Center
   first_name: Trey
   last_name: Smith
   website: https://longhorizon.org/trey/
 ggorospe:
+  affiliation: NASA Ames Research Center
+  directory_url: https://www.nasa.gov/people/george-gorospe/
   first_name: George E.
   last_name: Gorospe
 cteubert:
+  affiliation: NASA Ames Research Center
   first_name: Christopher A.
   last_name: Teubert
   website: https://www.nasa.gov/people/christopher-teubert/
 mcorbetta:
+  hide_from_directory: true
+  affiliation: NASA Ames Research Center
+  directory_url: https://c3.ndc.nasa.gov/dashlink/members/564/projects/
   first_name: Matteo
   last_name: Corbetta
 amora:
+  affiliation: NASA Ames Research Center
+  directory_first_name: Andres
+  directory_url: https://www.nasa.gov/people/andres-mora-vargas/
   first_name: A.
   last_name: Mora Vargas
 iwpark:
+  affiliation: NASA Ames Research Center
+  directory_first_name: In-Won
+  directory_url: https://www.linkedin.com/in/in-won-park
   first_name: In Won
   last_name: Park
 jcortez:
+  affiliation: NASA Ames Research Center
+  directory_first_name: Jose
+  directory_url: https://ntrs.nasa.gov/citations/20250006896
   first_name: J.
   last_name: Cortez
 rgarcia:
+  affiliation: NASA Ames Research Center
+  directory_first_name: Ruben
+  directory_url: https://ntrs.nasa.gov/citations/20250006896
   first_name: R.
   last_name: Garcia
 jbarlow:
+  affiliation: NASA Ames Research Center
+  directory_first_name: Jonathan
+  directory_url: https://ntrs.nasa.gov/citations/20250006896
   first_name: J.
   last_name: Barlow
 swoodman:
+  directory_first_name: Stephanie
+  affiliation: MIT
+  directory_url: https://www.stephaniejwoodman.com/
   first_name: S.
   last_name: Woodman
 khamilton:
+  directory_first_name: Katie
+  affiliation: NASA Ames Research Center
+  directory_url: https://www.nasa.gov/
   first_name: K.
   last_name: Hamilton
 malcid:
+  hide_from_directory: true
+  directory_first_name: Marian
+  affiliation: NASA Ames Research Center
+  directory_url: https://www.nasa.gov/people/marian-alcid/
   first_name: M.
   last_name: Alcid
 hkim:
+  affiliation: UC Berkeley
+  directory_first_name: Hudson
+  directory_url: https://www.linkedin.com/in/hudson-kim
   first_name: H.
   last_name: Kim
 rlipkis:
+  affiliation: NASA Ames Research Center
+  directory_first_name: Rory D.
+  directory_url: https://ntrs.nasa.gov/citations/20250004071
   first_name: R.
   last_name: Lipkis
 
 # --- Berkeley / other collaborators ---
 tdarrell:
+  hide_from_directory: true
   first_name: Torsten
   last_name: Darrell
 mghazanfari:
+  affiliation: George Washington University
   first_name: Mahyar
   last_name: Ghazanfari
   website: https://mahyar-gh79.github.io/
 mcasanova:
+  affiliation: Caltech
+  directory_url: https://www.linkedin.com/in/matthias-casanova-a758b02b1
   first_name: Matthias
   last_name: Casanova
 azongo:
+  affiliation: George Washington University
   first_name: Alex
   last_name: Zongo
   website: https://alexzongo.com/
 atabrizian:
+  affiliation: George Washington University
+  directory_first_name: Amin
+  directory_url: https://amin-tabrizian.github.io/
   first_name: A.
   last_name: Tabrizian
 mpetit:
+  affiliation: UC Berkeley
+  directory_url: https://its.berkeley.edu/publications/flowatc-aircraft-trajectory-prediction-via-flow-matching
   first_name: Mathurin
   last_name: Petit
 etorun:
+  affiliation: UC Berkeley
+  directory_url: https://its.berkeley.edu/publications/flowatc-aircraft-trajectory-prediction-via-flow-matching
   first_name: Emir
   last_name: Torun
 lbrusset:
+  affiliation: UC Berkeley
+  directory_url: https://github.com/LouisBrusset
   first_name: Louis
   last_name: Brusset
 vbulusu:
+  affiliation: NASA Ames Research Center
+  directory_url: https://www.linkedin.com/in/vishwanathbulusu
   first_name: Vishwanath
   last_name: Bulusu
 jhpark:
+  affiliation: UC Berkeley
+  directory_first_name: Jung Ho
+  directory_url: https://doi.org/10.2514/6.2026-4069
   first_name: J. H.
   last_name: Park
 tpagan:
+  affiliation: NASA Ames Research Center
+  directory_first_name: Terry
+  directory_url: https://newspaceatberkeley.org/work-with-us
   first_name: T.
   last_name: Pagan
 ddefreece:
+  hide_from_directory: true
+  affiliation: UC Berkeley
+  directory_first_name: Darek
+  directory_url: https://citris-uc.org/people/person/darek-defreece/
   first_name: D.
   last_name: DeFreece
 lromarubi:
+  affiliation: Caltech
+  directory_first_name: Leire
+  directory_url: https://aerospace.caltech.edu/people/leira-roma-rubi
   first_name: L.
   last_name: Roma Rubi
 rluo:
+  hide_from_directory: true
+  affiliation: UC Berkeley
+  directory_first_name: Rain
+  directory_url: https://saemobilus.sae.org/papers/ucairlink-a-vertical-takeoff-landing-based-air-transportation-system-optimizing-commuter-efficiency-f-0081-2025-0196
   first_name: R.
   last_name: Luo
 jyang:
+  hide_from_directory: true
+  affiliation: UC Berkeley
+  directory_first_name: Jerry
+  directory_url: https://saemobilus.sae.org/papers/ucairlink-a-vertical-takeoff-landing-based-air-transportation-system-optimizing-commuter-efficiency-f-0081-2025-0196
   first_name: J.
   last_name: Yang
 xzheng:
+  hide_from_directory: true
+  affiliation: UC Berkeley
+  directory_first_name: Xi
+  directory_url: https://saemobilus.sae.org/papers/ucairlink-a-vertical-takeoff-landing-based-air-transportation-system-optimizing-commuter-efficiency-f-0081-2025-0196
   first_name: X.
   last_name: Zheng
 ezou:
+  hide_from_directory: true
+  affiliation: UC Berkeley
+  directory_first_name: Enyang
+  directory_url: https://saemobilus.sae.org/papers/ucairlink-a-vertical-takeoff-landing-based-air-transportation-system-optimizing-commuter-efficiency-f-0081-2025-0196
   first_name: E.
   last_name: Zou
 thwang:
+  affiliation: UC Berkeley
+  directory_first_name: Ting-Hao
+  directory_url: https://hiperlab.berkeley.edu/members/ting-hao-wang/
   first_name: T. H.
   last_name: Wang
 choang:
+  hide_from_directory: true
+  affiliation: UC Berkeley
+  directory_first_name: Colin
+  directory_url: https://jacobsinstitute.berkeley.edu/news/announcing-the-jacobs-spring-2025-innovation-catalyst-grant-recipients/
   first_name: C.
   last_name: Hoang
 wsu:
+  affiliation: UC Berkeley
+  directory_url: https://github.com/wimsu
   first_name: William
   last_name: Su
 aji:
+  affiliation: Stanford University
+  directory_first_name: Andrew
+  directory_url: https://www.linkedin.com/in/andrew-ji-491a9a1b1
   first_name: A.
   last_name: Ji
 lhui:
+  affiliation: University of Pennsylvania
   first_name: Larry
   last_name: Hui
   website: https://larryhui7.github.io/
 jzhou:
+  affiliation: National University of Singapore
+  directory_first_name: Jianshu
+  directory_url: https://cde.nus.edu.sg/me/staff/jianshu-zhou/
   first_name: J.
   last_name: Zhou
 ywang:
+  hide_from_directory: true
+  affiliation: UC Berkeley
+  directory_first_name: Yixiao
+  directory_url: https://yixiaowang7.github.io/
   first_name: Y.
   last_name: Wang
 ynakamura:
+  affiliation: UC Berkeley
+  directory_first_name: Yunosuke
+  directory_url: https://www.linkedin.com/in/yunosuke-nakamura-413376227
   first_name: Y.
   last_name: Nakamura
+
+trevordarrell:
+  affiliation: UC Berkeley
+  first_name: Trevor
+  last_name: Darrell
+  website: https://people.eecs.berkeley.edu/~trevor/
+dmorton:
+  affiliation: Stanford University
+  first_name: Daniel
+  last_name: Morton
+  website: https://danielpmorton.com/
+sjchung:
+  hide_from_directory: true
+  affiliation: Caltech
+  first_name: Soon-Jo
+  last_name: Chung
+  website: https://www.eas.caltech.edu/people/sjchung
+fhadaegh:
+  hide_from_directory: true
+  affiliation: NASA Jet Propulsion Laboratory
+  first_name: Fred
+  last_name: Hadaegh
+  website: https://aerospacerobotics.caltech.edu/

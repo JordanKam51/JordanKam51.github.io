@@ -124,45 +124,23 @@ image: /images/mjastrobee/carry.jpg
   </table>
 </section>
 
-<section id="start" class="max-w-5xl mx-auto px-6 pt-10">
-  <h2 class="section-title">Run a flight</h2>
-  <p class="text-text-body max-w-3xl">
-    From a local copy of mjastrobee, open a Python 3.10–3.12 virtual environment in the project directory.
-    Install the simulator, then run the one-meter test or follow Bumble to the Cupola.
-  </p>
-  <pre class="bg-charcoal text-white text-sm rounded-lg p-5 mt-5 overflow-x-auto"><code>python -m pip install -e ".[gym]"
-python examples/01_hello_astrobee.py
-python examples/07_iss_tour.py --view</code></pre>
-  <p class="text-text-body mt-4 max-w-3xl">
-    Press <kbd>Space</kbd> to pause and <kbd>F12</kbd> to toggle telemetry. To try a shared load,
-    run <code>mjastrobee-viewer carry</code>. For learning experiments, the simulator also provides
-    Gymnasium and multi-robot environments with randomized dynamics and repeatable initial states.
-  </p>
-</section>
-
 <section id="citation" class="max-w-5xl mx-auto px-6 pt-10 pb-12">
   <h2 class="section-title">Citation</h2>
   <p class="text-text-body max-w-3xl">
-    mjastrobee ports Daniel Morton’s <a href="https://github.com/danielpmorton/pyastrobee">pyastrobee</a>
+    mjastrobee ports <a href="https://github.com/danielpmorton/pyastrobee">pyastrobee</a>
     to <a href="https://mujoco.org/">MuJoCo</a>. It uses NASA’s
     <a href="https://github.com/nasa/astrobee">Astrobee flight software</a> and
     <a href="https://github.com/nasa/astrobee_media">station and robot models</a>.
-    Please cite both simulators if you use mjastrobee.
   </p>
-  <pre class="mt-5 bg-surface-muted text-sm rounded-lg p-5 overflow-x-auto"><code>@misc{kam_mjastrobee,
-  author = {Kam, Jordan},
-  title = {mjastrobee: A {MuJoCo} Simulator of {NASA}'s {Astrobee} in the {ISS}},
-  howpublished = {Software, version 0.1.0}
-}
-
-@misc{morton_pyastrobee,
-  author = {Morton, Daniel},
-  title = {pyastrobee},
-  howpublished = {Software},
-  url = {https://github.com/danielpmorton/pyastrobee}
+  <pre class="mt-5 bg-surface-muted text-sm rounded-lg p-5 overflow-x-auto"><code>@inproceedings{kam2025microgravity,
+  author = {Kam, Jordan and Darrell, Trevor},
+  title = { {{- publication.title -}} },
+  booktitle = { {{- publication.venue -}} },
+  year = { {{- publication.year -}} },
+  doi = { {{- publication.doi -}} }
 }</code></pre>
   <p id="paper" class="mt-5 text-sm text-text-muted">
-    Related work · <a href="https://doi.org/{{ publication.doi }}">{{ publication.title }}</a>
+    <a href="https://doi.org/{{ publication.doi }}">{{ publication.title }}</a>
     ({{ publication.venue }}, {{ publication.year }})
   </p>
 </section>

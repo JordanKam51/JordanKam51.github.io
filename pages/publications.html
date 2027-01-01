@@ -11,3 +11,27 @@ description: Journal articles, preprints, conference proceedings, and workshop p
   </p>
   {% include publication-groups.html papers=site.data.publications heading="h2" %}
 </section>
+
+<section class="max-w-5xl mx-auto px-6 pt-10 pb-12" aria-labelledby="collaborators">
+  <h2 id="collaborators" class="section-title">Collaborators and coauthors</h2>
+  <p class="text-text-body mb-5">Here is a list of my collaborators and coauthors, in alphabetical order by last name.</p>
+  {% assign people = "" | split: "," %}
+  {% for entry in site.data.authors %}
+    {% assign person = entry[1] %}
+    {% unless person.is_me or person.hide_from_directory %}
+      {% capture key %}{{ person.last_name }}, {{ person.directory_first_name | default: person.first_name }}|{{ entry[0] }}{% endcapture %}
+      {% assign people = people | push: key %}
+    {% endunless %}
+  {% endfor %}
+  {% assign people = people | sort %}
+  <ul class="grid grid-cols-1 sm:grid-cols-3 gap-x-4 md:gap-x-8 gap-y-5">
+    {% for key in people %}
+      {% assign id = key | split: "|" | last %}
+      {% assign person = site.data.authors[id] %}
+      <li>
+        <a class="font-semibold" href="{{ person.directory_url | default: person.website | escape }}">{{ person.directory_first_name | default: person.first_name }} {{ person.last_name }}</a>
+        <p class="text-sm text-text-muted">{{ person.affiliation }}</p>
+      </li>
+    {% endfor %}
+  </ul>
+</section>

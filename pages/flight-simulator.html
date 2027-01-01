@@ -2,6 +2,7 @@
 layout: default
 permalink: /flight-simulator/
 software: flight-simulator
+repository: https://github.com/wimsu/x-plane_3d_airspace_visualizer_plugin
 title: 3D Airspace for X-Plane
 description: Visualize the layers of controlled airspace over San Francisco Bay and test new boundaries in X-Plane 11.
 image: /images/flight-simulator/bay-airspace.jpg
@@ -78,6 +79,22 @@ image: /images/flight-simulator/bay-airspace.jpg
         <figcaption class="mt-3 text-sm text-text-muted">Test volume {{ version }} · 500 to {{ ceiling }} ft</figcaption>
       </figure>
     {% endfor %}
+  </div>
+</section>
+
+<section id="start" class="max-w-5xl mx-auto px-6 pt-10">
+  <h2 class="section-title">Getting started on macOS</h2>
+  <div class="space-y-4 text-text-body [overflow-wrap:anywhere]">
+    <p class="max-w-3xl">To see the Bay Area airspace in X-Plane 11 or 12, install the Xcode Command Line Tools and Homebrew. The plugin targets x86_64. On Apple silicon, use Intel Homebrew for <code>json-c</code> and run X-Plane under Rosetta 2.</p>
+    <p><strong>1. Download the plugin.</strong> Clone <a href="{{ page.repository }}">William Su’s repository</a> and print the full path to the included airspace data.</p>
+    <pre tabindex="0" class="bg-charcoal text-white text-sm rounded-lg p-5 overflow-x-auto"><code>brew install json-c
+git clone {{ page.repository }}.git
+cd x-plane_3d_airspace_visualizer_plugin
+echo "$PWD/data/bay_area_airspace.geojson"</code></pre>
+    <p><strong>2. Set the data path and build.</strong> In <code>src/bayairspace_final.cpp</code>, replace the text inside the quotes for <code>GEOJSON_FILE_PATH</code> with the path printed above. Save the file, then run this command from the repository root.</p>
+    <pre tabindex="0" class="bg-charcoal text-white text-sm rounded-lg p-5 overflow-x-auto"><code>bash build.sh</code></pre>
+    <p><strong>3. Install the plugin.</strong> With X-Plane closed, create <code>Resources/plugins/airspace_visualizer_plugin/</code> inside your X-Plane folder. Copy <code>output/airspace_visualizer_mac.xpl</code> into it. Keep the GeoJSON file at the path you set.</p>
+    <p><strong>4. Check the view.</strong> Launch X-Plane, enable <strong>Airspace Visualizer</strong> in Plugin Admin, and start a flight at San Francisco International Airport (KSFO). Switch to an external view to look for the colored airspace boundaries above the bay.</p>
   </div>
 </section>
 
