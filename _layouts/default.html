@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {% include head.html %}
+</head>
+<body class="bg-surface text-text font-sans antialiased">
+  {% include header.html %}
+  <main>
+    {{ content }}
+    {% if page.software %}
+    <nav class="project-next max-w-5xl mx-auto px-6" aria-label="Other software">
+      <a href="{{ '/software/' | relative_url }}">← All software</a>
+      {% for other in site.data.software %}
+        {% unless other.slug == page.software %}
+        <a href="{{ '/' | append: other.slug | append: '/' | relative_url }}">{{ other.name }} →</a>
+        {% endunless %}
+      {% endfor %}
+    </nav>
+    {% endif %}
+  </main>
+  {% include footer.html %}
+
+  {% if page.software %}
+  <script defer src="{{ '/assets/js/citation.js' | relative_url }}"></script>
+  {% endif %}
+
+  {% if page.url == '/' %}
+  <script defer src="{{ '/assets/js/publications.js' | relative_url }}"></script>
+  {% endif %}
+  <script defer src="{{ '/assets/js/videos.js' | relative_url }}"></script>
+</body>
+</html>

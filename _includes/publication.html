@@ -1,0 +1,68 @@
+{%- assign pub = include.pub -%}
+{%- if pub.scholar -%}
+  {%- capture scholar_url -%}https://scholar.google.com/citations?view_op=view_citation&hl=en&user={{ site.data.profile.google_scholar }}&citation_for_view={{ site.data.profile.google_scholar }}:{{ pub.scholar }}{%- endcapture -%}
+{%- else -%}
+  {%- capture scholar_url -%}https://scholar.google.com/scholar?q=%22{{ pub.title | url_encode }}%22{%- endcapture -%}
+{%- endif -%}
+{%- if pub.doi -%}{%- assign main_url = "https://doi.org/" | append: pub.doi -%}
+{%- elsif pub.paper -%}{%- assign main_url = pub.paper -%}
+{%- elsif pub.arxiv -%}{%- assign main_url = "https://arxiv.org/abs/" | append: pub.arxiv -%}
+{%- else -%}{%- assign main_url = scholar_url -%}{%- endif -%}
+{%- assign visual_label = pub.alt | default: pub.title | escape -%}
+
+<div id="pub-{{ pub.id }}" class="flex flex-col sm:flex-row gap-5 py-5 border-b border-border-subtle last:border-b-0">
+  {% unless include.compact %}
+  {% assign figure_url = '/images/papers/' | append: pub.image | append: '.jpg' | relative_url %}
+  {% if pub.figure_version %}{% assign figure_url = figure_url | append: "?v=" | append: pub.figure_version %}{% endif %}
+  <a href="{{ figure_url }}" class="paper-figure no-underline" title="View full figure">
+    <img src="{{ figure_url }}" alt="{{ visual_label }}" loading="lazy" decoding="async">
+  </a>
+  {% endunless %}
+
+  <div class="flex-1 min-w-0{% if include.compact %} selected-paper{% endif %}">
+    <h4 class="font-sans text-base font-semibold leading-snug text-text">
+      {% if include.compact %}
+      <button type="button" class="paper-toggle" aria-expanded="false" aria-controls="summary-{{ pub.id }}">
+        {{ pub.title | escape }}
+        <svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m5 8 5 5 5-5"/></svg>
+      </button>
+      {% else %}
+      <a href="{{ main_url | escape }}" class="no-underline text-text hover:text-caltech-dark">{{ pub.title | escape }}</a>
+      {% endif %}
+    </h4>
+
+    <p class="text-sm text-text-body mt-1">{% include authors.html ids=pub.authors short=true %}</p>
+
+    <p class="text-sm mt-1.5 flex flex-wrap items-center gap-2">
+      <span class="italic text-text-muted">{{ pub.venue }}, {{ pub.year }}</span>
+      {% if pub.status %}<span class="chip">{{ pub.status }}</span>{% endif %}
+      {% if pub.award %}<span class="chip chip-award">★ {{ pub.award }}</span>{% endif %}
+    </p>
+
+    {% if pub.description and include.compact != true %}<p class="text-sm text-text-body mt-2">{{ pub.description }}</p>{% endif %}
+
+    <div class="flex flex-wrap gap-2 mt-2.5">
+      {% if pub.doi or pub.paper %}
+      <a href="{{ main_url | escape }}" class="link-btn no-underline">{% include icons/document.html class="w-3.5 h-3.5" %}Paper</a>
+      {% endif %}
+      {% if pub.arxiv %}
+      <a href="https://arxiv.org/abs/{{ pub.arxiv }}" class="link-btn no-underline"><i class="ai ai-arxiv"></i>arXiv</a>
+      <a href="https://arxiv.org/pdf/{{ pub.arxiv }}" class="link-btn no-underline">{% include icons/file.html class="w-3.5 h-3.5" %}PDF</a>
+      {% endif %}
+      <a href="{{ scholar_url | escape }}" class="link-btn no-underline"><i class="ai ai-google-scholar"></i>Scholar{% unless pub.scholar %} search{% endunless %}</a>
+      {% for l in pub.links %}
+      <a href="{% if l.url contains '://' %}{{ l.url }}{% else %}{{ l.url | relative_url }}{% endif %}" class="link-btn no-underline">
+        {%- if l.icon == "github" -%}{% include icons/github.html class="w-3.5 h-3.5" %}{%- else -%}{% include icons/globe.html class="w-3.5 h-3.5" %}{%- endif -%}{{ l.label }}</a>
+      {% endfor %}
+    </div>
+    {% if include.compact %}
+    <div class="paper-summary" id="summary-{{ pub.id }}" inert>
+      <div>
+        <p class="pt-3 text-sm text-text-body">{{ pub.summary | escape }}
+          <a href="{{ '/publications/' | relative_url }}#pub-{{ pub.id }}">View full entry</a>
+        </p>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>

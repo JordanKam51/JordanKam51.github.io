@@ -1,0 +1,15 @@
+- slug: mjastrobee
+  name: mjastrobee
+  field: Space robotics
+  publication: microgravity-sim2real
+  cover: /images/mjastrobee/carry.jpg
+  alt: Two simulated Astrobees sharing a cargo bag in the Kibo module
+  summary: Plan a flight through the ISS, test a perching maneuver, or coordinate two Astrobees carrying a cargo bag in MuJoCo.
+
+- slug: flight-simulator
+  name: 3D Airspace for X-Plane
+  field: Air traffic control
+  publication: flight-sim-3d-airspace
+  cover: /images/flight-simulator/bay-airspace.jpg
+  alt: Airspace boundaries above the San Francisco Bay Area seen from outside an aircraft in X-Plane
+  summary: See Bay Area airspace from the cockpit and above, then compare two airspace designs from the runway.

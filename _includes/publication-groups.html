@@ -1,0 +1,13 @@
+  {% assign groups = "journal|Journal Articles and Preprints#conference|Conference Proceedings#workshop|Workshop Papers" | split: "#" %}
+  {% for g in groups %}
+    {% assign parts = g | split: "|" %}
+    {% assign pubs = include.papers | where: "type", parts[0] %}
+    {% if pubs.size > 0 %}
+    <{{ include.heading }} class="font-sans text-xs font-bold uppercase tracking-widest text-text-muted mt-8 mb-1">{{ parts[1] }}</{{ include.heading }}>
+    <div>
+      {% for pub in pubs %}
+        {% include publication.html pub=pub compact=include.compact %}
+      {% endfor %}
+    </div>
+    {% endif %}
+  {% endfor %}

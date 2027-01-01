@@ -1,0 +1,267 @@
+# Publications, newest first within each group. Sources: CV and Google Scholar (o4BMk98AAAAJ).
+#
+# Fields:
+#   type:      conference | journal | workshop      (controls which section it appears in)
+#   authors:   list of IDs from _data/authors.yml, in paper order
+#   venue:     shown under the authors
+#   status:    optional note such as "Accepted" or "In review"
+#   award:     optional highlighted badge (e.g. "Oral Spotlight")
+#   doi:       DOI without the https://doi.org/ prefix   -> "Paper" button
+#   arxiv:     arXiv ID                                  -> "arXiv" + "PDF" buttons
+#   scholar:   the citation_for_view ID after "o4BMk98AAAAJ:" on Google Scholar -> "Scholar" button
+#   image:     static figure in images/papers/<name>.jpg
+#   paper:     link to a public paper when no DOI is available
+#   alt:       brief description of the visual
+
+# ---------------------------------------------------------------- Journal & preprints
+- id: flowatc
+  selected: true
+  summary: >-
+    FlowATC learns from 1.15 million flight track segments. It uses flow matching to predict several possible paths for an aircraft from its recent motion.
+  image: flowatc
+  alt: "Observed and predicted departure paths from San Francisco International Airport"
+  type: journal
+  title: "FlowATC: Aircraft Trajectory Prediction via Flow Matching"
+  authors: [mpetit, etorun, lbrusset, jkam, abayen]
+  venue: "AIAA Journal of Guidance, Control, and Dynamics"
+  year: 2026
+  status: "In review"
+  arxiv: "2609.16528"
+  scholar: tOudhMTPpwUC
+
+- id: v2tatc
+  selected: true
+  summary: >-
+    V2TATC pairs air traffic control radio transmissions with aircraft tracks so researchers can compare what a controller said with how an aircraft moved.
+  image: v2tatc
+  alt: "Aircraft tracks and airport locations in the voice and trajectory dataset"
+  type: journal
+  title: "V2TATC: Joint Voice–Trajectory Embedding and Dataset for Air Traffic Controller Situational Awareness"
+  authors: [lbrusset, mpetit, jkam, abayen]
+  venue: "AIAA Journal of Aerospace Information Systems"
+  year: 2026
+  status: "In review"
+  arxiv: "2608.28981"
+  scholar: vRqMK49ujn8C
+
+- id: atc-llm-journal
+  selected: true
+  summary: >-
+    We gave language models real pilot transmissions from the San Francisco Bay Area and compared their replies with controllers’ responses, checking for missed instructions and handoffs.
+  image: atc-llm
+  alt: "Pilot radio calls, controller responses, and the language model evaluation workflow"
+  type: journal
+  title: "Air Traffic Control Using Large Language Models: Prompt Engineering, Architecture, and Evaluation"
+  authors: [mghazanfari, mcasanova, jkam, azongo, pwei, tdarrell, abayen]
+  venue: "AIAA Journal of Air Traffic Management"
+  year: 2026
+  status: "In review"
+  arxiv: "2608.19299"
+  scholar: XiSMed-E-HIC
+
+# ---------------------------------------------------------------- Conference proceedings
+- id: tensegrity-airdrop
+  selected: true
+  summary: >-
+    We suspended electronics inside a six-bar tensegrity frame and dropped it from buildings and a drone. Onboard sensors recorded the descent and the shock at impact.
+  image: tensegrity-drop
+  alt: "Six-bar lander geometry, the assembled prototype, and camera frames from a drop test"
+  type: conference
+  title: "Experimental Evaluation of Tensegrity Structures for Parachute-Free Airdrop and Reentry"
+  authors: [tdarrell, rlipkis, jkam, adagogino]
+  venue: "IEEE Aerospace Conference, Re-entry, Descent and Landing"
+  year: 2027
+  status: "Accepted"
+
+- id: atc-llm
+  image: atc-llm
+  alt: "Pilot radio calls, controller responses, and the language model evaluation workflow"
+  type: conference
+  title: "Air Traffic Control Using Large Language Models: Prompt Engineering, Architecture, and Evaluation"
+  authors: [mghazanfari, mcasanova, jkam, azongo, pwei, tdarrell, abayen]
+  venue: "AIAA SciTech Forum, Intelligent Systems Technical Committee, Orlando, FL"
+  year: 2027
+  status: "Accepted"
+  arxiv: "2608.19299"
+  scholar: XiSMed-E-HIC
+
+- id: hj-reachability
+  selected: true
+  summary: >-
+    We used Hamilton–Jacobi reachability to map the relative positions and velocities from which a spacecraft cannot avoid a collision. The study compares how those regions change with closing speed.
+  image: hj-reachability
+  alt: "Relative spacecraft motion and the two- and three-dimensional capture sets at different radial velocities"
+  type: conference
+  title: "Hamilton–Jacobi Reachability for Spacecraft Collision Avoidance"
+  authors: [lhui, jkam, wsu, jzhou]
+  venue: "IEEE International Conference on Control and Automation (ICCA)"
+  year: 2026
+  scholar: VOx2b1Wkg3QC
+
+- id: non-towered-llm
+  image: non-towered-llm
+  figure_version: 2
+  alt: "How weather reports, flight rules, aircraft tracks, and radio calls inform the model’s safety assessment"
+  type: conference
+  title: "Towards Automated Air Traffic Safety Assessment Around Non-Towered Airports Using Large Language Models"
+  authors: [tdarrell, mghazanfari, jkam, abayen, atabrizian, pwei]
+  venue: "AIAA AVIATION Forum"
+  year: 2026
+  doi: "10.2514/6.2026-4220"
+  scholar: uWQEDVKXjbEC
+
+- id: dynamic-skylanes
+  image: dynamic-skylanes-overview
+  alt: "Six-lane air corridor, lane direction changes, and capacity compared with demand over a day"
+  type: conference
+  title: "Dynamic Skylanes: Integrating Urban Air Mobility Into Door-to-Door Solutions Using Strategic Airspace Allocation"
+  authors: [jhpark, jkam, vbulusu, rsengupta]
+  venue: "AIAA AVIATION Forum"
+  year: 2026
+  doi: "10.2514/6.2026-4069"
+  scholar: OU6Ihb5iCvQC
+
+- id: fault-toolkit
+  selected: true
+  summary: >-
+    The toolkit helps a crew investigate equipment faults in a habitat. Valve tests show how crew members can use sensor readings to narrow down the cause of a fault.
+  image: fault-toolkit-overview
+  alt: "Sensor hardware, valve test results, sensing modes, and the crew’s diagnostic workflow"
+  type: conference
+  title: "A Novel Fault Investigation Toolkit for System Health Management and Crew Autonomy in Off-World Habitats"
+  authors: [ggorospe, jkam, cteubert, mcorbetta]
+  venue: "AIAA SciTech Forum"
+  year: 2026
+  doi: "10.2514/6.2026-0380"
+  scholar: bFI3QPDXJZMC
+
+- id: aircraft-traj-llm
+  image: aircraft-traj-llm-overview
+  alt: "Edit similarity scores and distributions alongside predicted and recorded flight paths for four trajectory representations"
+  type: conference
+  title: "Representing Aircraft Trajectories in Large Language Models"
+  authors: [tdarrell, jkam]
+  venue: "AIAA Regional Student Conference"
+  year: 2026
+  scholar: u9iWguZQMMsC
+
+- id: berkeley-space-center
+  image: berkeley-space-center-overview
+  alt: "Berkeley Space Center rooftop vertiport concept beside the NewSpace ecosystem and innovation cluster diagrams"
+  type: conference
+  title: "The Berkeley Space Center: An Innovation Cluster for Shaping the Future of the NewSpace Economy"
+  authors: [tpagan, jkam, ddefreece, abayen]
+  venue: "International Astronautical Congress (IAC)"
+  year: 2025
+  doi: "10.52202/083102-0022"
+
+- id: operational-air-taxi
+  image: operational-air-taxi-overview
+  alt: "Bay Area corridor maps and a comparison of aircraft density, flight duration, and aircraft counts on four routes"
+  type: conference
+  title: "Operational Air Taxi Flight Routes in a Metropolitan Region"
+  authors: [jkam, mcasanova, vbulusu, rsengupta, abayen]
+  venue: "AIAA AVIATION Forum and ASCEND"
+  year: 2025
+  doi: "10.2514/6.2025-3240"
+  scholar: rO6llkc54NcC
+
+- id: ucairlink
+  image: ucairlink-overview
+  alt: "Four University of California campuses, a Joby S4 in flight, and a proposed vertiport layout"
+  type: conference
+  title: "UCAirLink: A Vertical Takeoff and Landing-Based Air Transportation System for Optimizing Commuter Efficiency"
+  authors: [lromarubi, jkam, rluo, jyang, xzheng, ezou, thwang, mmueller]
+  venue: "Vertical Flight Society 81st Annual Forum & Technology Display"
+  year: 2025
+  doi: "10.4050/F-0081-2025-196"
+  scholar: f2IySw72cVMC
+
+- id: microgravity-sim2real
+  image: microgravity-sim2real-overview
+  alt: "Astrobee CAD models and flight hardware beside mjastrobee views of the Cupola and cargo handling"
+  type: conference
+  title: "Towards a Microgravity Sim-to-Real Training Environment for Robotic Systems in Low-Earth Orbit"
+  authors: [jkam, tdarrell]
+  venue: "AIAA Regional Student Conference"
+  year: 2025
+  doi: "10.2514/6.2025-97394"
+  scholar: cFHS6HbyZ2cC
+  links:
+    - label: "mjastrobee simulator"
+      url: "/mjastrobee/"
+
+- id: flight-sim-3d-airspace
+  image: flight-sim-3d-airspace-overview
+  alt: "Bay Area airspace map with overhead, exterior, and cockpit views in X-Plane"
+  type: conference
+  title: "A Flight Simulator Software for Visualization of 3-Dimensional Airspaces and Air Traffic Management"
+  authors: [wsu, jkam, vbulusu]
+  venue: "AIAA Regional Student Conference"
+  year: 2025
+  doi: "10.2514/6.2025-97940"
+  scholar: 4OULZ7Gr8RgC
+  links:
+    - label: "Flight simulator"
+      url: "/flight-simulator/"
+
+# ---------------------------------------------------------------- Workshop papers
+- id: iss-3dgs
+  selected: true
+  summary: >-
+    We used images from Astrobee’s onboard cameras to reconstruct the interior of the International Space Station. The reconstruction combines depth estimates with 3D Gaussian splatting.
+  image: iss-3dgs-overview
+  alt: "Astrobee’s station images, reconstructed depth maps, and the Gaussian splatting workflow"
+  type: workshop
+  title: "In-Situ Reconstruction of the International Space Station Using 3D Gaussian Splatting and Astrobee"
+  authors: [hkim, bcoltin, rsoussan, jkam]
+  venue: "IEEE/RSJ IROS Space Robotics Workshop"
+  year: 2026
+  award: "Oral Spotlight"
+  scholar: Tiz5es2fbqcC
+
+- id: four-finger-payload
+  selected: true
+  summary: >-
+    A four-finger gripper folds against Astrobee for stowage and deploys for remote manipulation. We studied how an operator could use it to move cargo through the station.
+  image: four-finger-payload-overview
+  alt: "Stowed and deployed four-finger payload, teleoperation controls, and cargo transport through the station"
+  type: workshop
+  title: "A Deployable Four-Finger Payload for Teleoperated Free-Flying Manipulation with Astrobee"
+  authors: [wsu, jkam, ynakamura, ywang, jzhou, mtomizuka]
+  venue: "IEEE/RSJ IROS Space Robotics Workshop"
+  year: 2026
+  scholar: 08ZZubdj9fEC
+
+- id: hydraulic-gripper
+  selected: true
+  summary: >-
+    We explored how soft hydraulic actuators let DexCoHand’s fingers conform to objects in microgravity and compared its range of motion with Astrobee’s perching gripper.
+  image: hydraulic-gripper-overview
+  alt: "DexCoHand finger joints and base motion during tilt and pan maneuvers compared with Astrobee’s perching gripper"
+  type: workshop
+  title: "A Dexterous and Compliant Gripper with Soft Hydraulic Actuation for Microgravity Manipulation"
+  authors: [wsu, jkam, ywang, jzhou]
+  venue: "IEEE ICRA Space Robotics Workshop"
+  year: 2026
+  scholar: abG-DnoFyZgC
+
+- id: three-finger-gripper
+  image: three-finger-gripper-overview
+  alt: "CAD model and prototype, NASA Ames Granite Lab setup, and steps for moving cargo with Astrobee"
+  type: workshop
+  title: "A Three-Finger Gripper Prototype for Autonomous Free-Flying Manipulation of On-Orbit Logistics"
+  authors: [jkam, amora, bcoltin, iwpark, jcortez, rgarcia, jbarlow]
+  venue: "RSS Space Robotics Workshop"
+  year: 2025
+  scholar: K3LRdlH-MEoC
+
+- id: rigid-soft-gripper
+  image: rigid-soft-gripper-overview
+  alt: "Astrobee grasping a screwdriver, the soft finger design, and three stages of a padded grasp"
+  type: workshop
+  title: "An Underactuated Rigid-Soft Hybrid Gripper Prototype for Conforming Free-Flying Manipulation"
+  authors: [jkam, amora, bcoltin]
+  venue: "IEEE ICRA Workshop on Enhancing Dexterity in Space Environments: The Potential of Soft Robotic Systems"
+  year: 2025
+  scholar: 3s1wT3WcHBgC

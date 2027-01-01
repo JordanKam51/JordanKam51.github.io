@@ -1,0 +1,15 @@
+- title: Doctor of Philosophy, Space Engineering
+  school: California Institute of Technology
+  id: phd
+  advisors: "[Professor Soon-Jo Chung](https://www.eas.caltech.edu/people/sjchung) & Dr. Fred Hadaegh"
+  dates: Expected June 2031
+- title: Master of Science, Space Engineering
+  school: California Institute of Technology
+  id: ms
+  advisors: "[Professor Aaron D. Ames](https://aerospace.caltech.edu/people/aaron-ames)"
+  dates: Expected June 2027
+- title: Bachelor of Science, Aerospace Engineering
+  school: University of California, Berkeley
+  id: bs
+  advisors: "[Professor Alexandre M. Bayen](https://bayen.berkeley.edu/) & [Professor Trevor Darrell](https://people.eecs.berkeley.edu/~trevor/)"
+  dates: August 2022 – May 2026

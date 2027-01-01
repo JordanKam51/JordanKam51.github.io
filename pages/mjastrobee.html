@@ -1,0 +1,191 @@
+---
+layout: default
+permalink: /mjastrobee/
+software: mjastrobee
+title: mjastrobee
+description: >-
+  A MuJoCo simulator for flying NASA’s Astrobee robots through the International Space Station
+  and moving cargo together in microgravity.
+image: /images/mjastrobee/carry.jpg
+---
+{% include project-intro.html %}
+{% assign publication = site.data.publications | where: 'id', 'microgravity-sim2real' | first %}
+{% assign media = '/images/mjastrobee/' | relative_url %}
+<section id="demo" aria-label="Flight demonstration" class="max-w-5xl mx-auto px-6 pt-10">
+  <figure>
+    <video id="station-flight" class="autoplay-video w-full aspect-video rounded-lg bg-charcoal"
+           muted loop playsinline controls preload="metadata" poster="{{ media }}demo.jpg"
+           aria-label="Astrobee flight and cargo handling in the simulated ISS" aria-describedby="flight-caption">
+      <source src="{{ media }}flight.mp4" type="video/mp4">
+      <a href="{{ media }}flight.mp4">Download the station flight video</a>
+    </video>
+    <div id="flight-chapters" hidden>
+      <div class="flex flex-wrap gap-2 mt-4 justify-center" role="group" aria-label="Jump to a scene">
+        {% assign scenes = "0|00:00|Hatch crossing#9.6|00:10|Barrel roll#16.2|00:16|Cargo transfer#22.8|00:23|Cupola#28.4|00:28|Flight telemetry" | split: "#" %}
+        {% for scene in scenes %}
+        {% assign chapter = scene | split: "|" %}
+        <button type="button" data-time="{{ chapter[0] }}" aria-controls="station-flight"
+                class="link-btn cursor-pointer aria-pressed:bg-caltech-light aria-pressed:border-caltech">
+          <span class="text-caltech-dark tabular-nums">{{ chapter[1] }}</span> {{ chapter[2] }}
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+    <figcaption id="flight-caption" class="text-text-muted text-sm mt-3 max-w-3xl mx-auto text-center">
+      Honey flies from the US Lab through Node 1 into Node 3. Watch the cyan arrows during Bumble’s
+      roll. Each arrow shows the direction of one nozzle’s exhaust, and its length shows the thrust.
+      The simulation is sped up for playback.
+    </figcaption>
+  </figure>
+</section>
+
+<section id="features" class="max-w-5xl mx-auto px-6 pt-10">
+  <h2 class="section-title">Flying through the station</h2>
+  <p class="text-text-body max-w-3xl">
+    A free-flying robot can fit through a hatch nose first and still clip the frame as it turns.
+    To plan a route, mjastrobee leaves enough clearance for Astrobee to rotate with its arm stowed.
+    It connects overlapping regions of free space across seven modules, then times each leg using
+    the speed and acceleration limits of the selected flight mode.
+  </p>
+  <div id="gallery" class="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-6">
+    <figure>
+      <a class="block" href="{{ media }}tour.jpg">
+        <img class="w-full rounded-lg" src="{{ media }}tour.jpg" loading="lazy" alt="Honey approaching the Node 1 hatch from the US Lab">
+      </a>
+      <figcaption class="text-sm mt-2 text-text-muted">
+        <strong class="text-text">Hatch clearance.</strong> The planner checks the route against 433 convex shapes that approximate the station’s interior.
+      </figcaption>
+    </figure>
+    <figure>
+      <a class="block" href="{{ media }}six_dof.jpg">
+        <img class="w-full rounded-lg" src="{{ media }}six_dof.jpg" loading="lazy" alt="Bumble upside down in the US Lab with thrust arrows at its nozzles">
+      </a>
+      <figcaption class="text-sm mt-2 text-text-muted">
+        <strong class="text-text">Inverted flight.</strong> Two blowers feed 12 nozzles. The controller can turn the robot and move it sideways at the same time.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="cargo" class="max-w-5xl mx-auto px-6 pt-10">
+  <h2 class="section-title">Two robots, one cargo bag</h2>
+  <p class="text-text-body max-w-3xl">
+    Without a fixed base, even opening a zipper can move the entire bag. In the Kibo module,
+    Bumble holds the handle while Queen pulls the zipper around three sides and lifts the lid.
+    The grippers and the flexible bag move in response to the forces the robots apply.
+  </p>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+    <figure>
+      <a class="block" href="{{ media }}carry.jpg">
+        <img class="w-full aspect-video object-cover rounded-lg" src="{{ media }}carry.jpg" loading="lazy"
+             alt="Bumble and Queen holding opposite ends of a cargo transfer bag in Kibo">
+      </a>
+      <figcaption class="text-sm mt-2 text-text-muted">
+        <strong class="text-text">Carrying.</strong> Each robot tracks its own handle as the pair moves a 10 kg bag 1.5 m and turns it 60°.
+      </figcaption>
+    </figure>
+    <figure>
+      <video class="w-full aspect-video rounded-lg bg-charcoal" muted playsinline controls preload="none"
+             poster="{{ media }}unzip.jpg" aria-label="Two Astrobees unzipping and opening a soft cargo transfer bag">
+        <source src="{{ media }}unzip.mp4" type="video/mp4">
+        <a href="{{ media }}unzip.mp4">Download the cargo demo</a>
+      </video>
+      <figcaption class="text-sm mt-2 text-text-muted">
+        <strong class="text-text">Opening.</strong> Play the sequence to see the 18 zipper teeth separate one by one as Queen follows the lid’s edge.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="validation" class="max-w-5xl mx-auto px-6 pt-10">
+  <h2 class="section-title">How closely does Astrobee follow its path?</h2>
+  <p class="text-text-body max-w-3xl">
+    On a simulated flight from Kibo to the Cupola, Bumble crossed five hatches in 386 seconds.
+    It stayed within 6.4 mm of its planned path and finished 0.42 mm from the goal without touching the station.
+  </p>
+  <figure class="mt-6">
+    <a class="block" href="{{ media }}viewer.jpg">
+      <img class="w-full rounded-lg" src="{{ media }}viewer.jpg" loading="lazy"
+           alt="Simulator viewer with live velocity, tracking error and nozzle force plots alongside an ISS map">
+    </a>
+    <figcaption class="text-sm mt-2 text-text-muted">
+      The viewer plots tracking error, body velocity and nozzle force alongside the robot’s position on the station map.
+    </figcaption>
+  </figure>
+  <table class="w-full mt-6 text-sm text-left">
+    <caption class="text-left mb-3 text-text-muted">Simulation checks in MuJoCo 4.2 with a 2 ms integration step</caption>
+    <thead class="bg-surface-muted"><tr><th scope="col" class="p-3">Test</th><th scope="col" class="p-3">Result</th></tr></thead>
+    <tbody class="divide-y divide-border-subtle text-text-body">
+      <tr><td class="p-3">Replay 20 seconds of blower commands against NASA’s C++ model</td><td class="p-3">3 µN maximum force difference</td></tr>
+      <tr><td class="p-3">Roll 180°, translate while inverted, then pitch and yaw</td><td class="p-3">5.8 mm maximum position error and 0.11° maximum attitude error</td></tr>
+      <tr><td class="p-3">Carry a 10 kg bag around a 90° turn with two robots</td><td class="p-3">3.5 mm maximum tracking error for a rigid bag, 5.4 mm for a flexible bag</td></tr>
+      <tr><td class="p-3">Compare a ten-minute coast in the rotating station frame with a two-body orbit calculation</td><td class="p-3">0.16 mm position difference and 0.014° attitude difference</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="start" class="max-w-5xl mx-auto px-6 pt-10">
+  <h2 class="section-title">Run a flight</h2>
+  <p class="text-text-body max-w-3xl">
+    From a local copy of mjastrobee, open a Python 3.10–3.12 virtual environment in the project directory.
+    Install the simulator, then run the one-meter test or follow Bumble to the Cupola.
+  </p>
+  <pre class="bg-charcoal text-white text-sm rounded-lg p-5 mt-5 overflow-x-auto"><code>python -m pip install -e ".[gym]"
+python examples/01_hello_astrobee.py
+python examples/07_iss_tour.py --view</code></pre>
+  <p class="text-text-body mt-4 max-w-3xl">
+    Press <kbd>Space</kbd> to pause and <kbd>F12</kbd> to toggle telemetry. To try a shared load,
+    run <code>mjastrobee-viewer carry</code>. For learning experiments, the simulator also provides
+    Gymnasium and multi-robot environments with randomized dynamics and repeatable initial states.
+  </p>
+</section>
+
+<section id="citation" class="max-w-5xl mx-auto px-6 pt-10 pb-12">
+  <h2 class="section-title">Citation</h2>
+  <p class="text-text-body max-w-3xl">
+    mjastrobee ports Daniel Morton’s <a href="https://github.com/danielpmorton/pyastrobee">pyastrobee</a>
+    to <a href="https://mujoco.org/">MuJoCo</a>. It uses NASA’s
+    <a href="https://github.com/nasa/astrobee">Astrobee flight software</a> and
+    <a href="https://github.com/nasa/astrobee_media">station and robot models</a>.
+    Please cite both simulators if you use mjastrobee.
+  </p>
+  <pre class="mt-5 bg-surface-muted text-sm rounded-lg p-5 overflow-x-auto"><code>@misc{kam_mjastrobee,
+  author = {Kam, Jordan},
+  title = {mjastrobee: A {MuJoCo} Simulator of {NASA}'s {Astrobee} in the {ISS}},
+  howpublished = {Software, version 0.1.0}
+}
+
+@misc{morton_pyastrobee,
+  author = {Morton, Daniel},
+  title = {pyastrobee},
+  howpublished = {Software},
+  url = {https://github.com/danielpmorton/pyastrobee}
+}</code></pre>
+  <p id="paper" class="mt-5 text-sm text-text-muted">
+    Related work · <a href="https://doi.org/{{ publication.doi }}">{{ publication.title }}</a>
+    ({{ publication.venue }}, {{ publication.year }})
+  </p>
+</section>
+
+<script>
+  (() => {
+    const video = document.getElementById('station-flight');
+    const chapters = document.getElementById('flight-chapters');
+    const buttons = Array.from(chapters.querySelectorAll('button'));
+    function highlight() {
+      buttons.forEach((button, i) => {
+        const next = buttons[i + 1];
+        const active = video.currentTime >= Number(button.dataset.time) &&
+          (!next || video.currentTime < Number(next.dataset.time));
+        button.setAttribute('aria-pressed', String(active));
+      });
+    }
+    buttons.forEach(button => button.addEventListener('click', () => {
+      video.currentTime = Number(button.dataset.time);
+      video.play().catch(() => video.focus());
+    }));
+    video.addEventListener('timeupdate', highlight);
+    highlight();
+    chapters.hidden = false;
+  })();
+</script>

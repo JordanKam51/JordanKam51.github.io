@@ -1,0 +1,93 @@
+---
+layout: default
+permalink: /flight-simulator/
+software: flight-simulator
+title: 3D Airspace for X-Plane
+description: Visualize the layers of controlled airspace over San Francisco Bay and test new boundaries in X-Plane 11.
+image: /images/flight-simulator/bay-airspace.jpg
+---
+{% include project-intro.html %}
+
+{% assign media = '/images/flight-simulator/' | relative_url %}
+{% assign publication = site.data.publications | where: "id", "flight-sim-3d-airspace" | first %}
+
+<section id="demo" class="max-w-5xl mx-auto px-6 pt-10" aria-label="X-Plane 11 flight views">
+  <fieldset class="min-w-0 flex flex-wrap items-center justify-center gap-x-1 sm:gap-x-2">
+    <legend class="sr-only">Choose a camera view</legend>
+    <input class="sr-only peer/external" id="view-external" type="radio" name="camera" aria-controls="external-shot" checked>
+    <label for="view-external" class="cursor-pointer rounded-full px-3 py-2 text-sm font-semibold text-text-muted hover:bg-surface-muted peer-checked/external:bg-charcoal peer-checked/external:text-white peer-focus-visible/external:outline-2">External</label>
+    <input class="sr-only peer/cockpit" id="view-cockpit" type="radio" name="camera" aria-controls="cockpit-shot">
+    <label for="view-cockpit" class="cursor-pointer rounded-full px-3 py-2 text-sm font-semibold text-text-muted hover:bg-surface-muted peer-checked/cockpit:bg-charcoal peer-checked/cockpit:text-white peer-focus-visible/cockpit:outline-2">Cockpit</label>
+    <input class="sr-only peer/overhead" id="view-overhead" type="radio" name="camera" aria-controls="overhead-shot">
+    <label for="view-overhead" class="cursor-pointer rounded-full px-3 py-2 text-sm font-semibold text-text-muted hover:bg-surface-muted peer-checked/overhead:bg-charcoal peer-checked/overhead:text-white peer-focus-visible/overhead:outline-2">Overhead</label>
+
+    <figure id="external-shot" class="hidden w-full mt-4 peer-checked/external:block">
+      <a href="{{ media }}bay-airspace.jpg" class="block cursor-zoom-in">
+        <img class="w-full aspect-[8/5] object-cover rounded-lg" src="{{ media }}bay-airspace.jpg" width="1801" height="1105" alt="A jet below translucent blue shelves of airspace over the hills of the Bay Area">
+      </a>
+      <figcaption class="mt-3 text-sm text-text-muted">From behind the aircraft, the blue shelves of Class B airspace stretch over the surrounding hills.</figcaption>
+    </figure>
+    <figure id="cockpit-shot" class="hidden w-full mt-4 peer-checked/cockpit:block">
+      <a href="{{ media }}cockpit.jpg" class="block cursor-zoom-in">
+        <img class="w-full aspect-[8/5] object-cover rounded-lg" src="{{ media }}cockpit.jpg" width="1601" height="1041" alt="A view through the windshield toward the lower edges of overlapping airspace volumes">
+      </a>
+      <figcaption class="mt-3 text-sm text-text-muted">The pilot can see the next boundary through the windshield and still make out the terrain beyond it.</figcaption>
+    </figure>
+    <figure id="overhead-shot" class="hidden w-full mt-4 peer-checked/overhead:block">
+      <a href="{{ media }}overhead.jpg" class="block cursor-zoom-in">
+        <img class="w-full aspect-[8/5] object-cover rounded-lg" src="{{ media }}overhead.jpg" width="1601" height="1005" alt="Overhead view of blue and magenta airspace boundaries across San Francisco Bay">
+      </a>
+      <figcaption class="mt-3 text-sm text-text-muted">From above, the shelves form a footprint that we can compare with the original airspace map.</figcaption>
+    </figure>
+  </fieldset>
+</section>
+
+<section class="max-w-5xl mx-auto px-6 pt-10">
+  <h2 class="section-title">From a map to the cockpit</h2>
+  <div class="grid md:grid-cols-2 gap-7 items-center">
+    <div class="space-y-4 text-text-body">
+      <p>Two routes can cross on a chart and still pass through different layers of airspace. We built an X-Plane 11 plugin to see where those layers begin and end during a simulated flight.</p>
+      <p>We converted OpenAIP boundaries to GeoJSON and selected the polygons covering Northern California. Each polygon has a floor, a ceiling and an airspace class.</p>
+      <p>For every corner, the plugin converts both altitudes to local X-Plane coordinates. OpenGL connects the two outlines with transparent walls and colors each volume by class. We checked the result against the map using the overhead view.</p>
+    </div>
+    <figure>
+      <a class="block cursor-zoom-in" href="{{ media }}boundaries.jpg">
+        <img class="w-full rounded-lg" src="{{ media }}boundaries.jpg" loading="lazy" width="1141" height="808" alt="GeoJSON polygons and their vertices plotted along the Northern California coastline">
+      </a>
+      <figcaption class="mt-3 text-sm text-text-muted">The red points mark the vertices used to build the 3D boundaries.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="max-w-5xl mx-auto px-6 pt-10">
+  <h2 class="section-title">Testing a new airspace boundary</h2>
+  <p class="max-w-3xl text-text-body mb-5">To try a design before editing the regional dataset, we built a second plugin that draws a single cylinder. Here we kept the floor at 500 feet and changed the radius and ceiling. The view down the runway makes the difference in height easy to see.</p>
+  <div class="grid sm:grid-cols-2 gap-5">
+    {% for version in (1..2) %}
+      {% if version == 1 %}
+        {% assign cylinder = "low-cylinder" %}
+        {% assign ceiling = "1,000" %}
+      {% else %}
+        {% assign cylinder = "tall-cylinder" %}
+        {% assign ceiling = "2,000" %}
+      {% endif %}
+      <figure>
+        <a class="block cursor-zoom-in" href="{{ media }}{{ cylinder }}.jpg">
+          <img class="w-full rounded-lg" src="{{ media }}{{ cylinder }}.jpg" width="981" height="638" loading="lazy" alt="A magenta test cylinder above the X-Plane runway with a ceiling of {{ ceiling }} feet">
+        </a>
+        <figcaption class="mt-3 text-sm text-text-muted">Test volume {{ version }} · 500 to {{ ceiling }} ft</figcaption>
+      </figure>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="citation" class="max-w-5xl mx-auto px-6 pt-10 pb-6">
+  <h2 class="section-title">Citation</h2>
+  <pre tabindex="0" class="bg-surface-muted text-text-body text-sm rounded-lg p-5 whitespace-pre-wrap [overflow-wrap:anywhere]"><code>@inproceedings{su2025airspace,
+  author = {Su, William and Kam, Jordan and Bulusu, Vishwanath},
+  title = { {{- publication.title -}} },
+  booktitle = { {{- publication.venue -}} },
+  year = { {{- publication.year -}} },
+  doi = { {{- publication.doi -}} }
+}</code></pre>
+</section>

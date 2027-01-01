@@ -1,0 +1,122 @@
+# Cards are grouped by area in display order. Videos use a matching JPG poster.
+- area: Space Robotics
+  title: Astrobee
+  gif: astrobee-flight
+  alt: An Astrobee free-flyer moving through a simulated ISS module
+  description: >-
+    I use Astrobee’s onboard cameras to reconstruct the inside of the ISS.
+    In mjastrobee, my MuJoCo simulator, I can test how two free-flyers
+    carry cargo through a hatch without hitting the walls.
+  links:
+    - label: Simulator
+      url: /mjastrobee/
+    - label: ISS reconstruction
+      paper: iss-3dgs
+
+- area: Space Robotics
+  title: HI-RATE
+  gif: promise-drive
+  alt: Six-wheeled PROMISE rover leaving tracks in simulated lunar soil
+  description: >-
+    I simulate the PROMISE rover driving across Mons Mouton near the lunar
+    south pole. I track where the wheels slip and how the suspension
+    responds as the rover crosses uneven ground.
+  links:
+    - label: NASA mission
+      url: https://www.nasa.gov/mission/promise/
+
+- area: Space Robotics
+  title: Robotics for Power
+  video: finray
+  alt: A robot arm using blue Fin Ray jaws to pick up and insert a red power connector
+  description: >-
+    A power cable bends and twists as a robot moves it. At JPL, I designed
+    and tested a parallel-jaw gripper with flexible Fin Ray fingers to hold
+    the connector as the arm lines it up with the socket.
+  links:
+    - label: JPL manipulation group
+      url: https://robotics.jpl.nasa.gov/who-we-are/groups/358J/
+
+- area: Air Traffic Control
+  title: LLMs for air traffic control
+  image: llm-atc.jpg
+  companion: /images/research/atc-example-flight.jpg
+  companion_alt: Second Bay Area flight used as an example in the controller dialogue study
+  alt: Route of the Bay Tour evaluation flight from Palo Alto around San Francisco Bay
+  description: >-
+    We gave language models real pilot transmissions from a flight around
+    San Francisco Bay. At each turn, we compared the model’s reply with
+    the controller’s, looking for missed instructions and handoffs.
+  links:
+    - label: ATC dialogue
+      paper: atc-llm
+    - label: Airport safety
+      paper: non-towered-llm
+
+- area: Air Traffic Control
+  title: Diffusion and flow matching
+  video: atc-paths
+  alt: Aircraft trajectory forecasts shown on a map and in three dimensions
+  description: >-
+    We use diffusion models and flow matching to predict several paths
+    an aircraft might take. I trained FlowATC on 1.15 million ADS-B track
+    segments and paired controller speech with flight tracks for V2TATC.
+  links:
+    - label: FlowATC
+      paper: flowatc
+    - label: V2TATC
+      paper: v2tatc
+
+- area: Air Traffic Control
+  title: California AirLink
+  image: california-airlink.jpg
+  companion: /images/papers/ucairlink.jpg
+  companion_alt: Satellite view of the four UC campus locations in the proposed network
+  alt: Proposed California AirLink network connecting four UC campuses and nearby airports
+  description: >-
+    I mapped air taxi routes between Bay Area airports and the Berkeley
+    Space Center. For California AirLink, we also looked at where aircraft
+    could divert if their planned landing pad became unavailable.
+  links:
+    - label: AirLink
+      url: https://citris-uc.org/research/aviation/california-airlink/
+    - label: Air taxi routes
+      paper: operational-air-taxi
+
+- area: Innovative Advanced Concepts
+  title: Tensegrity landers
+  image: mars-lander.png
+  alt: Concept illustration of a tensegrity lander descending over a ridge on Mars
+  description: >-
+    To test parachute-free landings, we suspended electronics
+    inside a six-bar frame and dropped it from buildings and a drone.
+    Onboard sensors recorded the descent and the shock at impact.
+  links:
+    - label: Drop tests
+      paper: tensegrity-airdrop
+
+- area: Innovative Advanced Concepts
+  title: Mini Athlete
+  gif: mini-athlete
+  alt: Mini Athlete moving both arms and leaving wheel tracks on simulated lunar terrain
+  description: >-
+    I use MuJoCo to simulate Mini Athlete driving across Mons Mouton in
+    lunar gravity. Each of its six legs ends in a wheel, so I can study
+    how the rover adjusts its stance as it moves over uneven terrain.
+  links:
+    - label: JPL ATHLETE rover
+      url: https://robotics.jpl.nasa.gov/how-we-do-it/systems/the-athlete-rover/
+
+- area: Innovative Advanced Concepts
+  title: Unconventional Grippers
+  gif: l4-ur10e
+  alt: Two UR10e arms reach toward the viewer, then move the red L4 fingers and the orange tensegrity fingers.
+  description: >-
+    Two UR10e arms show how different grippers adjust their grasp.
+    The L4 slides four red fingers along curved slots. The R02 uses
+    tendons to curl six orange fingers, each with two joints.
+  links:
+    - label: L4 motion
+      url: /images/research/l4-motion.mp4
+    - label: R02 in 3D
+      url: /robots/#tensegrity-gripper

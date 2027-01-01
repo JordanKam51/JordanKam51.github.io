@@ -1,0 +1,12 @@
+<!-- News -->
+<section id="news" class="max-w-5xl mx-auto px-6 pt-12">
+  <h2 class="section-title">News</h2>
+  <ul class="space-y-4 max-h-96 overflow-y-auto pr-3" tabindex="0" aria-label="News archive">
+    {% for item in site.data.news %}
+    <li class="flex gap-2 sm:gap-4 text-sm">
+      <span class="w-16 sm:w-20 flex-shrink-0 font-semibold text-caltech-dark tabular-nums">{{ item.date }}</span>
+      <span class="text-text-body min-w-0">{{ item.description | markdownify | remove: "<p>" | remove: "</p>" }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>

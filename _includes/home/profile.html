@@ -1,0 +1,43 @@
+<!-- Hero -->
+<section class="relative bg-surface-alt border-b border-border-subtle">
+  <div class="max-w-5xl mx-auto px-6 py-12 md:py-16">
+    <div class="flex flex-col md:flex-row items-center md:items-start gap-8 md:gap-10">
+      <div class="flex-shrink-0">
+        <img src="{{ '/images/portrait.jpg' | relative_url }}" alt="{{ site.data.profile.name }}"
+             class="w-44 h-44 md:w-52 md:h-52 object-cover rounded-full ring-4 ring-caltech ring-offset-4 ring-offset-surface-alt shadow-md">
+      </div>
+
+      <div class="flex-1 text-center md:text-left">
+        <h1 class="font-display text-4xl md:text-5xl font-semibold text-text leading-tight">{{ site.data.profile.name }}</h1>
+        <p class="mt-1 text-base md:text-lg font-semibold text-caltech-dark">{{ site.data.profile.position }}</p>
+        <div class="prose prose-sm md:prose-base max-w-none mt-4 text-left">
+          {% assign bio = site.data.profile.bio %}
+          {% for degree in site.data.education %}
+            {% assign marker = '{' | append: degree.id | append: '_advisors}' %}
+            {% assign names = degree.advisors | replace: ' & ', ' and ' %}
+            {% assign bio = bio | replace: marker, names %}
+          {% endfor %}
+          {{ bio | markdownify }}
+        </div>
+
+        <div class="flex flex-wrap justify-center md:justify-start gap-x-5 gap-y-1 mt-5 font-semibold text-sm">
+          <a href="mailto:{{ site.data.profile.email }}">{{ site.data.profile.email }}</a>
+          <a href="mailto:{{ site.data.profile.jpl_email }}">{{ site.data.profile.jpl_email }}</a>
+        </div>
+        <div class="flex flex-wrap justify-center md:justify-start gap-2 mt-4">
+          {% for interest in site.data.profile.research_interests %}
+          <a class="chip no-underline" href="#{{ interest | slugify }}">{{ interest }}</a>
+          {% endfor %}
+        </div>
+        <div class="contact-row">
+          {% include contact.html %}
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="{{ '/images/icons/cargo.png' | relative_url }}">
+            <img src="{{ '/images/icons/cargo.gif' | relative_url }}" width="540" height="180"
+                 alt="Two Astrobees transporting a cargo transfer bag on the ISS in simulation">
+          </picture>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

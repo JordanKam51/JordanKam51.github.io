@@ -1,0 +1,14 @@
+<footer class="mt-8 bg-charcoal text-neutral-300">
+  <div class="h-1 bg-caltech"></div>
+  <div class="max-w-5xl mx-auto px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+    <div class="text-center sm:text-left">
+      <p class="font-display text-lg font-semibold text-white">{{ site.data.profile.name }}</p>
+      <p class="text-sm text-neutral-400">{{ site.data.profile.affiliation }}</p>
+    </div>
+    {% include contact.html %}
+  </div>
+  <p class="text-center text-xs text-neutral-500 pb-6">
+    &copy; {{ site.time | date: "%Y" }} {{ site.data.profile.name }}. Site adapted from
+    <a href="https://github.com/keunhong/keunhong.github.io" class="text-neutral-400 hover:text-caltech">Keunhong Park's template</a>.
+  </p>
+</footer>

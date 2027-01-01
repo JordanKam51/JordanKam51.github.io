@@ -1,0 +1,54 @@
+---
+layout: default
+permalink: /robots/
+title: Robots
+robots:
+  - { name: Astrobee, model: astrobee, poster: astrobee.webp }
+  - { name: PROMISE, model: promise, poster: promise.webp }
+  - { name: Pumbaa, model: pumbaa, poster: pumbaa.webp }
+  - { name: Mini Athlete, model: miniathlete, poster: miniathlete.webp }
+  - { name: Lunar Gripper, model: lunar_gripper, poster: lunar_gripper.png }
+  - { name: FinRay, model: finray, poster: finray.png }
+  - { name: K-REX 2, model: krex2, poster: krex2.webp }
+  - { name: K10 Mini, model: k10mini, poster: k10mini.webp }
+  - { name: Tensegrity Gripper, model: tensegrity_gripper, poster: tensegrity_gripper.webp }
+---
+<section class="robot-gallery max-w-5xl mx-auto px-6 pt-14">
+  <header class="robot-heading">
+    <h1 class="section-title">Robots</h1>
+  </header>
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+    {% for robot in page.robots %}
+    <figure class="robot-card" id="{{ robot.model | replace: '_', '-' }}">
+      <div class="robot-stage">
+        {% assign poster = '/images/robots/' | append: robot.poster | relative_url %}
+        <button class="robot-open" type="button" data-model="{{ robot.model }}" aria-label="Explore {{ robot.name | escape }}" aria-haspopup="dialog">
+          <img class="block w-full aspect-[1.17] object-contain" loading="lazy" src="{{ poster }}" alt="{{ robot.name | escape }}">
+          <span>↻ 360°</span>
+        </button>
+      </div>
+      <figcaption>{{ robot.name }}</figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+  <p class="mt-6 text-xs text-text-muted">
+    UR10e models &copy; 2023 Universal Robots A/S. Use hereof is subject to Universal Robots A/S&rsquo;
+    <a href="{{ '/assets/ur-graphical-documentation.txt' | relative_url }}">Terms and Conditions for Use of Graphical Documentation</a>.
+  </p>
+</section>
+<dialog id="robot-preview" aria-labelledby="robot-title" data-base="{{ '/images/orbits/' | relative_url }}">
+  <div class="robot-bar">
+    <strong id="robot-title"></strong>
+    <button type="button" data-close>Close</button>
+  </div>
+  <canvas width="512" height="512" tabindex="0" aria-describedby="orbit-help"></canvas>
+  <div class="robot-bar">
+    <button type="button" data-reset>Reset view</button>
+    <button type="button" data-spin>Auto-rotate</button>
+    <button type="button" data-zoom="-1" aria-label="Zoom out">−</button>
+    <button type="button" data-zoom="1" aria-label="Zoom in">+</button>
+  </div>
+  <p id="orbit-help">Drag or use arrow keys to orbit · Scroll to zoom</p>
+  <p role="status"></p>
+</dialog>
+<script type="module" src="{{ '/assets/js/robots.js' | relative_url }}"></script>

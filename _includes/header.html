@@ -1,0 +1,23 @@
+<div class="h-1 bg-caltech"></div>
+<header class="sticky top-0 z-30 bg-surface/95 backdrop-blur border-b border-border-subtle">
+  <div class="max-w-5xl mx-auto px-6">
+    <nav aria-label="Main" class="site-nav flex items-center justify-between h-14">
+      <a href="{{ '/' | relative_url }}" class="no-underline flex items-center gap-2 text-text hover:text-caltech-dark">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="{{ '/images/icons/violet.png' | relative_url }}">
+          <img src="{{ '/images/icons/violet.gif' | relative_url }}" alt="" class="header-bee">
+        </picture>
+        <span class="font-display text-lg sm:text-xl font-semibold tracking-tight">{{ site.data.profile.name }}</span>
+      </a>
+      {%- assign is_home = false -%}{%- if page.url == '/' or page.url == '/index.html' -%}{%- assign is_home = true -%}{%- endif -%}
+      {%- assign home = '/' | relative_url -%}
+      <ul class="flex items-center gap-2 sm:gap-6 text-xs sm:text-sm font-sans font-semibold">
+        <li><a href="{% unless is_home %}{{ home }}{% endunless %}#research" class="no-underline text-text-muted hover:text-caltech-dark">Research</a></li>
+        <li><a href="{{ '/publications/' | relative_url }}" class="no-underline text-text-muted hover:text-caltech-dark"{% if page.url == '/publications/' %} aria-current="page"{% endif %}>Publications</a></li>
+        <li><a href="{{ '/robots/' | relative_url }}" class="no-underline text-text-muted hover:text-caltech-dark"{% if page.url == '/robots/' %} aria-current="page"{% endif %}>Robots</a></li>
+        <li><a href="{{ '/software/' | relative_url }}" class="no-underline text-text-muted hover:text-caltech-dark"{% if page.software %} aria-current="location"{% elsif page.url == '/software/' %} aria-current="page"{% endif %}>Software</a></li>
+        <li><a href="{% unless is_home %}{{ home }}{% endunless %}#cv" class="no-underline text-text-muted hover:text-caltech-dark">CV</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

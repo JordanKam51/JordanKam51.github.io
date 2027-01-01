@@ -1,0 +1,15 @@
+<!-- Research highlights -->
+<section id="research" class="max-w-5xl mx-auto px-6 pt-14">
+  <h2 class="section-title">Research &amp; Projects</h2>
+  {% assign areas = site.data.highlights | group_by: 'area' %}
+  {% for area in areas %}
+  <section id="{{ area.name | slugify }}" class="mb-10">
+    <h3 class="text-2xl font-semibold mb-4">{{ area.name }}</h3>
+    <div class="grid grid-cols-1 {% if area.items.size == 2 %}md:grid-cols-2{% else %}md:grid-cols-3{% endif %} gap-5">
+      {% for highlight in area.items %}
+        {% include highlight.html h=highlight %}
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</section>

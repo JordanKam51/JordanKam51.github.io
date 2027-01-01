@@ -1,0 +1,23 @@
+# Site settings. These are available in templates as {{ site.<key> }}.
+# This file is NOT reloaded by `jekyll serve`; restart the server after editing it.
+
+title: Jordan K. Kam
+description: >-
+  Jordan Kam is a PhD student in Space Engineering at Caltech and a graduate research
+  fellow at NASA's Jet Propulsion Laboratory, studying space robotics,
+  air traffic control, and Innovative Advanced Concepts.
+
+baseurl: "" # the subpath of your site, e.g. /blog
+url: "https://jordankam51.github.io" # the base hostname & protocol for your site
+
+# Build settings
+plugins:
+  - jekyll-tailwindcss
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - .bundle/
+  - assets/models

@@ -1,0 +1,22 @@
+---
+layout: default
+permalink: /software/
+title: Software
+description: Research software for simulating free flight inside the International Space Station and visualizing airspace in X-Plane.
+image: /images/mjastrobee/carry.jpg
+---
+<section class="software-directory max-w-5xl mx-auto px-6">
+  <h1 class="section-title">Software</h1>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    {% for project in site.data.software %}
+    <article>
+      <a class="project-link no-underline" href="{{ '/' | append: project.slug | append: '/' | relative_url }}">
+        <img class="w-full aspect-video object-cover rounded-lg" src="{{ project.cover | relative_url }}" alt="{{ project.alt | escape }}">
+        <p class="project-field">{{ project.field }}</p>
+        <h2>{{ project.name }} <span aria-hidden="true">→</span></h2>
+        <p class="text-text-body mt-2">{{ project.summary }}</p>
+      </a>
+    </article>
+    {% endfor %}
+  </div>
+</section>

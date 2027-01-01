@@ -1,0 +1,24 @@
+{% assign project = site.data.software | where: "slug", page.software | first %}
+{% assign publication = site.data.publications | where: "id", project.publication | first %}
+<div class="project-intro mx-auto px-6 text-center">
+  <a class="project-field no-underline" href="{{ '/software/' | relative_url }}">← Software</a>
+  <h1>{{ page.title | escape }}</h1>
+  <p class="project-summary">{{ page.description | strip | escape }}</p>
+  {% if page.software == 'mjastrobee' %}
+  <p><a href="{{ '/' | relative_url }}">{{ site.data.profile.name }}</a></p>
+  {% else %}
+  <p class="project-authors">{% include authors.html ids=publication.authors %}</p>
+  <p class="text-sm text-text-muted mt-1">{{ publication.venue }}, {{ publication.year }}</p>
+  {% endif %}
+  <div class="project-actions">
+    <a class="no-underline" href="#demo">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3v18l16-9z"/></svg>
+      {% if page.software == 'mjastrobee' %}Demo{% else %}Views{% endif %}
+    </a>
+    <a class="no-underline" href="https://doi.org/{{ publication.doi }}">{% include icons/document.html class="w-4 h-4" %}{% if page.software == 'mjastrobee' %}Related paper{% else %}Paper{% endif %}</a>
+    {% if page.software == 'mjastrobee' %}
+    <a class="no-underline" href="#start"><span aria-hidden="true" class="font-mono">&gt;_</span> Get started</a>
+    {% endif %}
+    <a class="no-underline" href="#citation"><span aria-hidden="true" class="font-mono">{ }</span> BibTeX</a>
+  </div>
+</div>

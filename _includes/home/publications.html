@@ -1,0 +1,10 @@
+<!-- Publications -->
+<section id="publications" class="max-w-5xl mx-auto px-6 pt-14">
+  <h2 class="section-title">Selected Publications</h2>
+  <p class="text-sm text-text-muted -mt-2 mb-4">
+    <a href="{{ '/publications/' | relative_url }}">All publications</a> &middot; <a href="https://scholar.google.com/citations?user={{ site.data.profile.google_scholar }}">Google Scholar</a>.
+  </p>
+
+  {% assign selected = site.data.publications | where: "selected", true %}
+  {% include publication-groups.html papers=selected heading="h3" compact=true %}
+</section>

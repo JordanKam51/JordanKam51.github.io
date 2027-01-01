@@ -1,0 +1,20 @@
+name: Jordan K. Kam
+position: Ph.D. Student, Space Engineering · California Institute of Technology
+affiliation: Caltech Aerospace · NASA Jet Propulsion Laboratory
+email: jkam [at] caltech [dot] edu
+jpl_email: jordan [dot] kam [at] jpl [dot] nasa [dot] gov
+# Short bio shown on the home page (Markdown).
+bio: |
+  Hello! I am a first-year PhD student in Space Engineering in the [Lynn Booth & Kent Kresa Department of Aerospace](https://aerospace.caltech.edu/) at Caltech. I am advised by {phd_advisors} in the [Autonomous, Robotics, and Controls (ARC) Lab](https://aerospacerobotics.caltech.edu/). I am also an affiliate of the [Robotic Manipulation and Sampling Group](https://robotics.jpl.nasa.gov/who-we-are/groups/358J/) at NASA’s Jet Propulsion Laboratory through NASA’s Graduate Fellowships Program. I apply **machine learning and control theory** to space robotics, air traffic control, and Innovative Advanced Concepts. During my master’s studies in Space Engineering, I was advised by [Professor Aaron D. Ames](https://aerospace.caltech.edu/people/aaron-ames) in the [Advanced Mechanical Bipedal Experimental Robotics (AMBER) Lab](https://www.bipedalrobotics.com/).
+
+  I earned my bachelor’s degree at the University of California, Berkeley in the inaugural cohort of Aerospace Engineers where I worked under {bs_advisors} in the [Berkeley AI Research (BAIR) Lab](https://bair.berkeley.edu/). I was also the first NASA–Berkeley Scholar at NASA Ames Research Center in the [Intelligent Robotics Group (IRG)](https://www.nasa.gov/intelligent-systems-division/autonomous-systems-and-robotics/intelligent-robotics-group/). I’ve worked on robots in LEO, Mars, and most recently on the Moon across three NASA centers.
+
+research_interests:
+  - Space Robotics
+  - Air Traffic Control
+  - Innovative Advanced Concepts
+
+linkedin_username: kamjordan
+google_scholar: o4BMk98AAAAJ
+orcid: 0009-0006-3854-6449
+github_username: JordanKam51

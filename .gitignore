@@ -1,0 +1,14 @@
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+.bundle/
+vendor/
+.DS_Store
+*.swp
+*~
+.idea/
+_local/
+/assets/models/
+*.[gG][lL][bB]
+*.[gG][lL][tT][fF]

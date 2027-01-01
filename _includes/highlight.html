@@ -1,0 +1,37 @@
+{%- assign h = include.h -%}
+{%- assign base = '/images/research/' | relative_url -%}
+<article class="flex flex-col bg-surface rounded-lg overflow-hidden ring-1 ring-border hover:ring-caltech transition-colors">
+  <div class="relative aspect-video bg-white overflow-hidden">
+    {% if h.gif %}
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="{{ base }}{{ h.gif }}.jpg">
+      <img class="w-full h-full object-cover" src="{{ base }}{{ h.gif }}.gif" alt="{{ h.alt | escape }}" loading="lazy" decoding="async">
+    </picture>
+    {% elsif h.video %}
+    <video class="autoplay-video w-full h-full object-cover" muted loop playsinline preload="none"
+           poster="{{ base }}{{ h.video }}.jpg" aria-label="{{ h.alt | escape }}">
+      <source src="{{ base }}{{ h.video }}.mp4" type="video/mp4">
+    </video>
+    {% elsif h.companion %}
+    <div class="absolute inset-0 grid grid-cols-2 gap-px overflow-hidden">
+      <img class="w-full h-full min-h-0 object-cover" src="{{ base }}{{ h.image }}" loading="lazy" alt="{{ h.alt | escape }}">
+      <img class="w-full h-full min-h-0 object-cover" src="{{ h.companion | relative_url }}" loading="lazy" alt="{{ h.companion_alt | escape }}">
+    </div>
+    {% else %}
+    <img class="relative w-full h-full object-cover" src="{{ base }}{{ h.image }}"
+         loading="lazy" decoding="async" alt="{{ h.alt | escape }}">
+    {% endif %}
+  </div>
+  <div class="flex flex-col flex-1 p-4 border-t-[3px] border-caltech">
+    <h4 class="font-display text-xl font-semibold leading-tight text-text">{{ h.title }}</h4>
+    <p class="text-sm text-text-body mt-2 flex-1">{{ h.description }}</p>
+    <div class="flex flex-wrap gap-2 mt-4">
+      {% for link in h.links %}
+      <a class="link-btn no-underline" href="{% if link.paper %}{{ '/publications/' | relative_url }}#pub-{{ link.paper }}{% else %}{{ link.url | relative_url }}{% endif %}">
+        {% if link.paper %}{% include icons/document.html class="w-3.5 h-3.5" %}{% else %}{% include icons/globe.html class="w-3.5 h-3.5" %}{% endif %}
+        {{ link.label }}
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</article>

@@ -1,0 +1,69 @@
+name: Deploy Jekyll with Tailwind
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      pages_enabled: ${{ steps.pages.outputs.enabled }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+
+      - name: Build with Jekyll
+        run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+
+      - name: Block robot model files before publishing
+        run: |
+          if git ls-files | grep -Ei '(^assets/models/|\.(glb|gltf)$)'; then
+            exit 1
+          fi
+          test ! -e _site/assets/models
+          test -z "$(find _site -type f -iregex '.*\.\(glb\|gltf\)' -print -quit)"
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+
+      - name: Check Pages availability
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          enabled=$(gh api "repos/$GITHUB_REPOSITORY" --jq '.has_pages')
+          echo "enabled=$enabled" >> "$GITHUB_OUTPUT"
+          if [ "$enabled" != true ]; then
+            echo "Site built. Enable Pages with GitHub Actions as the source, then run this workflow again." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  deploy:
+    if: needs.build.outputs.pages_enabled == 'true'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

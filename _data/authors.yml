@@ -1,0 +1,185 @@
+# Author IDs used in publications.yml. Add `website:` to make a name clickable.
+# Names with only an initial are as they appear on the papers; fill in full names when known.
+
+jkam:
+  first_name: Jordan
+  last_name: Kam
+  is_me: true
+
+# --- Advisors / faculty / mentors ---
+aames:
+  first_name: Aaron D.
+  last_name: Ames
+  website: https://aerospace.caltech.edu/people/aaron-ames
+abayen:
+  first_name: Alexandre
+  last_name: Bayen
+  website: https://bayen.berkeley.edu/
+rsengupta:
+  first_name: Raja
+  last_name: Sengupta
+  website: https://www.ce.berkeley.edu/people/faculty/sengupta
+nmehr:
+  first_name: Negar
+  last_name: Mehr
+  website: https://negarmehr.com/
+ksreenath:
+  first_name: Koushil
+  last_name: Sreenath
+  website: https://hybrid-robotics.berkeley.edu/
+mmueller:
+  first_name: Mark
+  last_name: Mueller
+  website: https://hiperlab.berkeley.edu/
+mtomizuka:
+  first_name: Masayoshi
+  last_name: Tomizuka
+  website: https://msc.berkeley.edu/
+aagogino:
+  first_name: Alice
+  last_name: Agogino
+  website: https://best.berkeley.edu/
+adagogino:
+  first_name: Adrian
+  last_name: Agogino
+pwei:
+  first_name: Peng
+  last_name: Wei
+  website: https://web.seas.gwu.edu/pwei/
+
+# --- NASA collaborators ---
+kcarpenter:
+  first_name: Kalind
+  last_name: Carpenter
+  website: https://robotics.jpl.nasa.gov/who-we-are/people/kalind_carpenter/
+bcoltin:
+  first_name: Brian
+  last_name: Coltin
+  website: https://brian.coltin.org/
+rsoussan:
+  first_name: Ryan
+  last_name: Soussan
+tsmith:
+  first_name: Trey
+  last_name: Smith
+  website: https://longhorizon.org/trey/
+ggorospe:
+  first_name: George E.
+  last_name: Gorospe
+cteubert:
+  first_name: Christopher A.
+  last_name: Teubert
+  website: https://www.nasa.gov/people/christopher-teubert/
+mcorbetta:
+  first_name: Matteo
+  last_name: Corbetta
+amora:
+  first_name: A.
+  last_name: Mora Vargas
+iwpark:
+  first_name: In Won
+  last_name: Park
+jcortez:
+  first_name: J.
+  last_name: Cortez
+rgarcia:
+  first_name: R.
+  last_name: Garcia
+jbarlow:
+  first_name: J.
+  last_name: Barlow
+swoodman:
+  first_name: S.
+  last_name: Woodman
+khamilton:
+  first_name: K.
+  last_name: Hamilton
+malcid:
+  first_name: M.
+  last_name: Alcid
+hkim:
+  first_name: H.
+  last_name: Kim
+rlipkis:
+  first_name: R.
+  last_name: Lipkis
+
+# --- Berkeley / other collaborators ---
+tdarrell:
+  first_name: Torsten
+  last_name: Darrell
+mghazanfari:
+  first_name: Mahyar
+  last_name: Ghazanfari
+  website: https://mahyar-gh79.github.io/
+mcasanova:
+  first_name: Matthias
+  last_name: Casanova
+azongo:
+  first_name: Alex
+  last_name: Zongo
+  website: https://alexzongo.com/
+atabrizian:
+  first_name: A.
+  last_name: Tabrizian
+mpetit:
+  first_name: Mathurin
+  last_name: Petit
+etorun:
+  first_name: Emir
+  last_name: Torun
+lbrusset:
+  first_name: Louis
+  last_name: Brusset
+vbulusu:
+  first_name: Vishwanath
+  last_name: Bulusu
+jhpark:
+  first_name: J. H.
+  last_name: Park
+tpagan:
+  first_name: T.
+  last_name: Pagan
+ddefreece:
+  first_name: D.
+  last_name: DeFreece
+lromarubi:
+  first_name: L.
+  last_name: Roma Rubi
+rluo:
+  first_name: R.
+  last_name: Luo
+jyang:
+  first_name: J.
+  last_name: Yang
+xzheng:
+  first_name: X.
+  last_name: Zheng
+ezou:
+  first_name: E.
+  last_name: Zou
+thwang:
+  first_name: T. H.
+  last_name: Wang
+choang:
+  first_name: C.
+  last_name: Hoang
+wsu:
+  first_name: William
+  last_name: Su
+aji:
+  first_name: A.
+  last_name: Ji
+lhui:
+  first_name: Larry
+  last_name: Hui
+  website: https://larryhui7.github.io/
+jzhou:
+  first_name: J.
+  last_name: Zhou
+ywang:
+  first_name: Y.
+  last_name: Wang
+ynakamura:
+  first_name: Y.
+  last_name: Nakamura
