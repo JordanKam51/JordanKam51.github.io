@@ -234,7 +234,6 @@
   scholar: 08ZZubdj9fEC
 
 - id: hydraulic-gripper
-  selected: true
   summary: >-
     We explored how soft hydraulic actuators let DexCoHand’s fingers conform to objects in microgravity and compared its range of motion with Astrobee’s perching gripper.
   image: hydraulic-gripper-overview
@@ -247,6 +246,9 @@
   scholar: abG-DnoFyZgC
 
 - id: three-finger-gripper
+  selected: true
+  summary: >-
+    We designed a three-finger gripper to help NASA’s Astrobee robot grasp and move cargo autonomously in orbit.
   image: three-finger-gripper-overview
   alt: "CAD model and prototype, NASA Ames Granite Lab setup, and steps for moving cargo with Astrobee"
   type: workshop

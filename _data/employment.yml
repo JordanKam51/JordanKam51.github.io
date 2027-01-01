@@ -1,9 +1,9 @@
 # Research experience, newest first. `org_url` makes the organization clickable.
 
-- role: Graduate Research Assistant
-  company: Caltech
+- role: Graduate Researcher
+  company: California Institute of Technology
   org_url: https://aerospace.caltech.edu/
-  group: ARC Lab
+  group: Autonomous, Robotics, and Control (ARC) Lab
   group_url: https://aerospacerobotics.caltech.edu/
   dates: Jan 2027 – Present
   location: Pasadena, CA
@@ -25,9 +25,9 @@
   location: Pasadena, CA
 
 - role: Visiting Student Researcher
-  company: Caltech
+  company: California Institute of Technology
   org_url: https://aerospace.caltech.edu/
-  group: AMBER Lab
+  group: Advanced Mechanical Bipedal Experimental Robotics (AMBER) Lab
   group_url: https://www.bipedalrobotics.com/
   dates: June 2026 – December 2026
   location: Pasadena, CA
@@ -35,7 +35,7 @@
 - role: Robotics Intern
   company: NASA Ames Research Center
   org_url: https://www.nasa.gov/ames/
-  group: Intelligent Robotics Group
+  group: Intelligent Robotics Group (IRG)
   group_url: https://www.nasa.gov/intelligent-systems-division/autonomous-systems-and-robotics/intelligent-robotics-group/
   dates: Jun 2024 – May 2026
   location: Moffett Field, CA
@@ -49,8 +49,10 @@
   location: Berkeley, CA
 
 - role: Undergraduate Researcher
-  company: Bayen Lab
-  org_url: https://bayen.berkeley.edu/
+  company: University of California, Berkeley
+  org_url: https://aero.berkeley.edu/
+  group: Bayen Group
+  group_url: https://bayen.berkeley.edu/home
   dates: Jan 2024 – May 2026
   location: Berkeley, CA
 

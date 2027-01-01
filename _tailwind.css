@@ -378,49 +378,39 @@ footer .contact-logos svg { width: 32px; height: 32px; }
 
 .robot-heading { margin-bottom: 1.4rem; }
 .robot-heading .section-title { margin: 0; }
+#orbit-help { font-size: .9rem; color: var(--color-text-muted); }
 .robot-stage {
   position: relative;
   overflow: hidden;
   border-radius: .85rem;
   border: 1px solid var(--color-border);
-  background: linear-gradient(155deg, #fafaf9, #edf0f2);
-  box-shadow: 0 2px 6px rgb(25 30 36 / 4%);
+  background: white;
 }
 .robot-gallery figcaption { margin: .4rem 0 0 .15rem; font-weight: 600; }
-.robot-open { display: block; width: 100%; cursor: zoom-in; }
-.robot-open span, #robot-preview button {
+.robot-stage button {
   border: 1px solid var(--color-border);
   border-radius: .5rem;
   background: white;
   color: #202833;
   font: 600 .8rem var(--font-sans);
-  padding: .5rem .7rem;
+  padding: .45rem .55rem;
+  cursor: pointer;
 }
-.robot-open span { position: absolute; bottom: .65rem; right: .65rem; }
-.robot-open:hover span, #robot-preview button:hover {
+.robot-stage button:hover, .robot-stage button[aria-pressed="true"] {
   border-color: var(--color-caltech);
   color: var(--color-caltech-dark);
 }
-#robot-preview {
-  margin: auto;
-  width: min(94vw, 46rem);
-  border-radius: 1rem;
-  background: #f4f6f7;
-  color: #202833;
-  padding: 1rem;
-}
+.robot-stage [data-expand] { position: absolute; right: .5rem; top: .5rem; }
+#robot-preview { margin: auto; width: min(94vw, 78dvh, 46rem); border-radius: .85rem; }
 #robot-preview::backdrop { background: #13181e99; }
-#robot-preview canvas {
+.robot-stage canvas {
   display: block;
-  margin: auto;
-  width: min(100%, 64dvh);
+  width: 100%;
   aspect-ratio: 1;
   cursor: grab;
   touch-action: none;
 }
-#robot-preview canvas:active { cursor: grabbing; }
-.robot-bar { display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; }
-.robot-bar strong, .robot-bar [data-spin] { margin-right: auto; }
-.robot-bar button { cursor: pointer; }
-#robot-preview p { text-align: center; font-size: .8rem; }
-#orbit-help { margin-top: .75rem; }
+.robot-stage canvas:active { cursor: grabbing; }
+.robot-bar { display: flex; gap: .35rem; padding: .5rem; flex-wrap: wrap; }
+.robot-bar [data-spin] { margin-right: auto; }
+.robot-stage [role=status] { text-align: center; font-size: .8rem; }

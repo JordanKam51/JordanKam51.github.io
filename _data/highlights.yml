@@ -4,13 +4,11 @@
   gif: astrobee-flight
   alt: An Astrobee free-flyer moving through a simulated ISS module
   description: >-
-    I use Astrobee’s onboard cameras to reconstruct the inside of the ISS.
-    In mjastrobee, my MuJoCo simulator, I can test how two free-flyers
-    carry cargo through a hatch without hitting the walls.
+    From reconstructing the interior of the ISS using 3DGS to novel grippers for Astrobee, I explore various aspects of space robotics and autonomous manipulation in microgravity environments.
   links:
-    - label: Simulator
+    - label: mjastrobee
       url: /mjastrobee/
-    - label: ISS reconstruction
+    - label: 3D reconstruction
       paper: iss-3dgs
 
 - area: Space Robotics
@@ -18,11 +16,9 @@
   gif: promise-drive
   alt: Six-wheeled PROMISE rover leaving tracks in simulated lunar soil
   description: >-
-    I simulate the PROMISE rover driving across Mons Mouton near the lunar
-    south pole. I track where the wheels slip and how the suspension
-    responds as the rover crosses uneven ground.
+    High-speed autonomous mobility for NASA's latest PROMISE rover set to fly in late 2028.
   links:
-    - label: NASA mission
+    - label: NASA PROMISE rover
       url: https://www.nasa.gov/mission/promise/
 
 - area: Space Robotics
@@ -30,37 +26,32 @@
   video: finray
   alt: A robot arm using blue Fin Ray jaws to pick up and insert a red power connector
   description: >-
-    A power cable bends and twists as a robot moves it. At JPL, I designed
-    and tested a parallel-jaw gripper with flexible Fin Ray fingers to hold
-    the connector as the arm lines it up with the socket.
+    General purpose mobile manipulators for MoonBase power connectors and insertion.
   links:
-    - label: JPL manipulation group
+    - label: JPL manipulation & sampling group
       url: https://robotics.jpl.nasa.gov/who-we-are/groups/358J/
 
 - area: Air Traffic Control
-  title: LLMs for air traffic control
+  title: Large Language Models
   image: llm-atc.jpg
   companion: /images/research/atc-example-flight.jpg
   companion_alt: Second Bay Area flight used as an example in the controller dialogue study
   alt: Route of the Bay Tour evaluation flight from Palo Alto around San Francisco Bay
   description: >-
-    We gave language models real pilot transmissions from a flight around
-    San Francisco Bay. At each turn, we compared the model’s reply with
-    the controller’s, looking for missed instructions and handoffs.
+    We gave LLMs the ability to perform air traffic control tasks by interpreting pilot communications and generating appropriate controller responses.
   links:
-    - label: ATC dialogue
+    - label: Real flight tests
       paper: atc-llm
-    - label: Airport safety
+    - label: Safety at non-towered airports
       paper: non-towered-llm
 
 - area: Air Traffic Control
-  title: Diffusion and flow matching
+  title: Multimodal Trajectory Prediction
   video: atc-paths
   alt: Aircraft trajectory forecasts shown on a map and in three dimensions
   description: >-
     We use diffusion models and flow matching to predict several paths
-    an aircraft might take. I trained FlowATC on 1.15 million ADS-B track
-    segments and paired controller speech with flight tracks for V2TATC.
+    an aircraft might take.
   links:
     - label: FlowATC
       paper: flowatc
@@ -74,49 +65,42 @@
   companion_alt: Satellite view of the four UC campus locations in the proposed network
   alt: Proposed California AirLink network connecting four UC campuses and nearby airports
   description: >-
-    I mapped air taxi routes between Bay Area airports and the Berkeley
-    Space Center. For California AirLink, we also looked at where aircraft
-    could divert if their planned landing pad became unavailable.
+    Air taxi routes connecting UC campuses and nearby airports in California. In collaboration with NASA Ames and the FAA.
   links:
     - label: AirLink
       url: https://citris-uc.org/research/aviation/california-airlink/
     - label: Air taxi routes
       paper: operational-air-taxi
 
-- area: Innovative Advanced Concepts
-  title: Tensegrity landers
+- area: Unconventional Space Systems
+  title: Landers
   image: mars-lander.png
   alt: Concept illustration of a tensegrity lander descending over a ridge on Mars
   description: >-
-    To test parachute-free landings, we suspended electronics
-    inside a six-bar frame and dropped it from buildings and a drone.
-    Onboard sensors recorded the descent and the shock at impact.
+    Tensegrity landers for planetary exploration, designed to absorb impact forces without traditional parachutes. Other designs include deployable structures inspired by samara seeds.
   links:
-    - label: Drop tests
+    - label: 6-bar tensegrity lander
       paper: tensegrity-airdrop
 
-- area: Innovative Advanced Concepts
-  title: Mini Athlete
+- area: Unconventional Space Systems
+  title: Exploration Robotics
   gif: mini-athlete
-  alt: Mini Athlete moving both arms and leaving wheel tracks on simulated lunar terrain
+  alt: Mini-ATHLETE moving both arms and leaving wheel tracks on simulated lunar terrain
   description: >-
-    I use MuJoCo to simulate Mini Athlete driving across Mons Mouton in
-    lunar gravity. Each of its six legs ends in a wheel, so I can study
-    how the rover adjusts its stance as it moves over uneven terrain.
+    Testbeds include Mini-ATHLETE for transporting MoonBase modules and jellyfish-inspired soft robots for the ISS.
+
   links:
     - label: JPL ATHLETE rover
       url: https://robotics.jpl.nasa.gov/how-we-do-it/systems/the-athlete-rover/
 
-- area: Innovative Advanced Concepts
-  title: Unconventional Grippers
+- area: Unconventional Space Systems
+  title: Robotic Grippers
   gif: l4-ur10e
   alt: Two UR10e arms reach toward the viewer, then move the red L4 fingers and the orange tensegrity fingers.
   description: >-
-    Two UR10e arms show how different grippers adjust their grasp.
-    The L4 slides four red fingers along curved slots. The R02 uses
-    tendons to curl six orange fingers, each with two joints.
+    Grasping mechanisms inspired by chess and tensegrity for next-generation manipulators on the Moon and Mars.
   links:
-    - label: L4 motion
+    - label: Chess-inspired grippers
       url: /images/research/l4-motion.mp4
-    - label: R02 in 3D
+    - label: Tensegrity grippers
       url: /robots/#tensegrity-gripper
